@@ -1,0 +1,61 @@
+# AI SRE
+
+An AI-assisted engineering platform that takes a production incident from the first alert to a verified fix, with a human approving every change before it reaches production.
+
+This repository follows the **Building an AI SRE** engineering worksheet: 13 layers, each answering one central question and producing one written artifact. A layer is started only after the artifacts it is built from exist.
+
+## Progress
+
+| Layer | Central question | Artifact | Built from | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Problem Discovery — What problem are we actually solving? | [Artifact 1: Product Requirements Document](layer-01-problem-discovery/Artifact_1_Product_Requirements_Document.md) | — | Draft complete (team) |
+| 2 | Scope and Constraints — What are we allowed to build? | Artifact 2: Scope and Constraints Document | A1 | Next (solo) |
+| 3 | SRE Fundamentals — How does an incident actually happen? | Artifact 3: Incident and Evidence Catalog | A1, A2 | Not started |
+| 4 | Functional and Non-Functional Requirements | Artifact 4: Requirements Specification | A1, A2, A3 | Not started |
+| 5 | Threat Modeling — What can go wrong? | Artifact 5: Threat Model | A3, A4 | Not started |
+| 6 | System Architecture — What components do we need? | Artifact 6: System Architecture Document | A4, A5 | Not started |
+| 7 | Data, APIs and Events | Artifact 7: Data and Interface Specification | A4, A6 | Not started |
+| 8 | Distributed Workflows and State Machines | Artifact 8: Workflow Specification | A6, A7 | Not started |
+| 9 | Agent Architecture and Engineering Reasoning | Artifact 9: Agent Design Specification | A3, A7, A8 | Not started |
+| 10 | Inference Engineering and Knowledge Retrieval | Artifact 10: Inference and Retrieval Specification | A2, A9 | Not started |
+| 11 | Patch Generation, Sandboxing, Approval and Execution | Artifact 11: Safe Remediation Specification | A5, A8, A9 | Not started |
+| 12 | Reliability, Observability and Evaluation | Artifact 12: Reliability and Evaluation Specification | A3, A4, A10, A11 | Not started |
+| 13 | Implementation Planning and Delivery | Artifact 13: Complete Implementation Plan | A1–A12 | Not started |
+
+Layer 1 was worked as a team. From Layer 2 onwards the project continues solo.
+
+## Reference scenario
+
+Every artifact must stay consistent with this scenario:
+
+- An organization operates a Python web application.
+- An engineer deploys a new version.
+- The deployment changes a configuration value.
+- The application starts returning HTTP 500 errors.
+- The monitoring system detects the incident.
+
+## Repository layout
+
+```
+layer-01-problem-discovery/
+  Artifact_1_Product_Requirements_Document.md   the Layer 1 artifact
+  Layer1_Worksheet_Filled.md                    method record, conversation log, assumption register
+  discussions/                                  source discussions the decisions came from
+```
+
+Each later layer gets its own `layer-NN-<name>/` folder with its artifact and worksheet.
+
+## Method used in every layer
+
+1. **Frame** the question in one sentence.
+2. List **knowns**, **unknowns** and **assumptions** (assumptions marked provisional).
+3. **Converse** with Claude and ChatGPT separately, and compare their answers.
+4. **Resolve** as a decision, and record what stays unknown and who owns it.
+5. **Commit** the decision to the conversation log and the artifact.
+
+## Carried forward from Layer 1
+
+These acceptance checks were still open when Layer 1 was closed:
+
+- Owners are not named for the assumptions (A1–A10).
+- The separate Claude vs ChatGPT comparison has not been run.
