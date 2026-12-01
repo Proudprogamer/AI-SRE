@@ -9,8 +9,8 @@ This repository follows the **Building an AI SRE** engineering worksheet: 13 lay
 | Layer | Central question | Artifact | Built from | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Problem Discovery — What problem are we actually solving? | [Artifact 1: Product Requirements Document](layer-01-problem-discovery/Artifact_1_Product_Requirements_Document.md) | — | Draft complete (team) |
-| 2 | Scope and Constraints — What are we allowed to build? | Artifact 2: Scope and Constraints Document | A1 | Next (solo) |
-| 3 | SRE Fundamentals — How does an incident actually happen? | Artifact 3: Incident and Evidence Catalog | A1, A2 | Not started |
+| 2 | Scope and Constraints — What are we allowed to build? | [Artifact 2: Scope and Constraints Document](layer-02-scope-and-constraints/Artifact_2_Scope_and_Constraints_Document.md) | A1 | Draft complete (solo) |
+| 3 | SRE Fundamentals — How does an incident actually happen? | Artifact 3: Incident and Evidence Catalog | A1, A2 | Next |
 | 4 | Functional and Non-Functional Requirements | Artifact 4: Requirements Specification | A1, A2, A3 | Not started |
 | 5 | Threat Modeling — What can go wrong? | Artifact 5: Threat Model | A3, A4 | Not started |
 | 6 | System Architecture — What components do we need? | Artifact 6: System Architecture Document | A4, A5 | Not started |
@@ -41,6 +41,11 @@ layer-01-problem-discovery/
   Artifact_1_Product_Requirements_Document.md   the Layer 1 artifact
   Layer1_Worksheet_Filled.md                    method record, conversation log, assumption register
   discussions/                                  source discussions the decisions came from
+layer-02-scope-and-constraints/
+  Artifact_2_Scope_and_Constraints_Document.md  the Layer 2 artifact
+  Layer2_Worksheet_Filled.md                    method record, conversation log, assumption register, decision log
+  discussions/                                  solo discussion and grilling answers
+GLOSSARY.md                                     shared language used by every artifact
 ```
 
 Each later layer gets its own `layer-NN-<name>/` folder with its artifact and worksheet.

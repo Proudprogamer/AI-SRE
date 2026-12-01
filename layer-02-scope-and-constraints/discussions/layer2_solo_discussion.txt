@@ -1,0 +1,250 @@
+Siddharth Pg (You): Okay, so, starting with layer 2, uh, question 2.1: an organization wants to deploy the platform across several engineering teams. Should the initial system serve one engineering organization or multiple independent organizations? So, see, because, uh, as far as the knowns we know, I mean, I know that there are a lot of engineering teams in an organization, and I know that there are multiple engineers for different purposes.
+Siddharth Pg (You):  And whenever a failure occurs in production, it could be from any one of the, uh, you know, any one of the service, you know. It could be either from payments, or deployment, or, you know, X number of different services which an organization might have.
+Siddharth Pg (You):  So, um, the initial system should serve multiple independent organizations, right? And I think it's not about serving the organizations, it's more about coverage of the product.
+Siddharth Pg (You):  So the initial system will cover the entire product, and wherever there is an error in production, the on-call engineer will be alerted, right? So the error could be in any, in any, uh, service.
+Siddharth Pg (You):  That means it could be concerned to any of the engineering organizations. So, yeah, the initial system will serve the entire product, that is, multiple independent organizations inside the company, right?
+Siddharth Pg (You):  So I'm assuming multiple engineering organizations means multiple teams in a company, right? So, yeah, it will be serving multiple organizations or multiple services in a company.
+Siddharth Pg (You):  So, next question: the organization's application uses different programming language. Which language should the initial platform support?
+Siddharth Pg (You):  Yes. So, yeah, whenever you build a codebase, I mean, an organizational level, when you build something, there are multiple languages involved with it.
+Siddharth Pg (You):  So I think, um, since this is the initial version of our agent, let's do it with, um, Java, C, and Python.
+Siddharth Pg (You):  Yeah, the initial version of the agent will support Java, C, and Python. Because the exact number of programming languages which the organization are using in their product is unknown, right?
+Siddharth Pg (You):  They could be using 5 different or 10 different languages. That is unknown.
+Siddharth Pg (You):  And so, right now, let us limit our agent to 3 of these languages, and then we can slowly extend the support based on the majority, or, you know, based on our clients. So the known is that, yes, the applications have different programming languages.
+Siddharth Pg (You):  The unknown is that we don't know exactly what languages they use, because they could also have their own languages, or some niche language which nobody uses, or it is very rare.
+Siddharth Pg (You):  So, for now, let us start with Java, C, and Python. I mean, the initial platform will support Java, C, and Python.
+Siddharth Pg (You):  That is, it will support codebases which are written in 3 of these languages, and then we'll extend, uh, based upon the requirement. Um, so my next question is: some applications run on cloud infrastructure, while others operate on private infrastructure.
+Siddharth Pg (You):  Which deployment environments should the platform support? Uh, the initial platform, uh, should be supporting the cloud infrastructure.
+Siddharth Pg (You):  Uh, because, um, the cloud in, uh, the known, the cloud infrastructure is the known, uh, framework, right? We know how AWS works, we know how Azure works, because even we have access to them.
+Siddharth Pg (You):  So figuring it out would be more easier. Uh, because we don't know the kind of private infrastructure which the company uses.
+Siddharth Pg (You):  That is an unknown, right? So we cannot be designing specifically for some private infrastructure, which is an unknown.
+Siddharth Pg (You):  So for now, the known part is the cloud infrastructure. That means it includes all of the services.
+Siddharth Pg (You):  I'm not going to specifically mention services like AWS, Azure, but, yeah, these are the known cloud infrastructures which is widely used. So right now, the platform will support the cloud infrastructure, okay, which is known.
+Siddharth Pg (You):  And, uh, also, uh, the platform will have, like, a modular support system, so it should easily be switchable between different cloud infrastructures. And in the future, it should be easily extendable to private infrastructure if the organization wants to extend it.
+Siddharth Pg (You):  Uh, so that comes in the implementation part, but, yeah, it supports cloud infrastructure because that is the known and widely used. So the next question is: the organization already uses monitoring platforms.
+Siddharth Pg (You):  How should the new platform integrate with these existing systems?
+Siddharth Pg (You):  Um, the organization already uses monitoring platforms. How should the new platform integrate with these existing systems?
+Siddharth Pg (You):  Right, so, yeah, the known is that the organization already has some monitoring platforms which are monitoring their logs, the health of their servers, etc., etc. So instead of us trying to build more logging metrics, we can directly use the monitoring, existing monitoring systems.
+Siddharth Pg (You):  So, uh, the platform should basically be able to pull new data from these monitoring platforms, right? Um, like the logs, the error logs, the, you know, health checks logs, all of these things.
+Siddharth Pg (You):  Uh, whenever there is a, wherever there is an error in production, our platform should be able to pull this kind of information from these existing monitoring platforms. So that is how the integration works.
+Siddharth Pg (You):  So the platform should have access to these monitoring platforms. So right now, the known is that it has access to monitoring platforms.
+Siddharth Pg (You):  I mean, right now, the known is that, um, the organization already uses existing monitoring platforms. The unknown is that we don't know the kind of data which the existing monitoring platforms are capturing, and we don't know if, uh, they, you know, allow us to read their logs.
+Siddharth Pg (You):  So both of these are unknown. Uh, but I think, uh, since we are developing this ASRE and we'll integrate, so we should be able to read from them.
+Siddharth Pg (You):  But, yeah, still, it is unknown at this point of time. So next question is: the investigation requires logs, metrics, and traces, but the platform currently has no access to them.
+Siddharth Pg (You):  Which data access permissions and integrations will be established? Yes.
+Siddharth Pg (You):  So, uh, from the, uh, it is a known that the organization uses monitoring platforms, like existing monitoring platforms. So the logs, metrics, and traces exist.
+Siddharth Pg (You):  It is a known, right? But the platform currently has no access to them.
+Siddharth Pg (You):  Yeah. So the platform has to have the read access in order to be able to read from the logs of those existing monitoring platforms, right?
+Siddharth Pg (You):  And, uh, the platform also needs to have access to the, you know, recent deployment logs and all of these things. So basically, when I say logs, metrics, and traces, all of the data, the platform must have read access to all of this data.
+Siddharth Pg (You):  The write access should not be needed, uh, because, um, I don't think we write to monitoring platforms. So, yeah, read access should be established.
+Siddharth Pg (You):  Yeah. Uh, cool.
+Siddharth Pg (You):  The known for that is the logs, metrics, and traces exist. That is a known.
+Siddharth Pg (You):  The unknown is the kind of permission which it allows, kind of data permission which they allow. That is the unknown.
+Siddharth Pg (You):  Okay.
+Siddharth Pg (You):  And, uh, starting with the next question: an engineer needs to understand whether a failure was caused by a recent deployment. How could the platform access deployment history, and source repositories?
+Siddharth Pg (You):  Cool. So, um, an engineer needs to understand whether a failure was caused by a recent deployment.
+Siddharth Pg (You):  How could the platform access deployment history and source repositories? Yes, because, uh, the platform will be connected to the cloud infrastructure, as we discussed earlier.
+Siddharth Pg (You):  So, uh, the cloud infrastructure should already be showing logs to the deployment history. And also, as the platform will be connected to the monitoring services, it should be able to pull logs and metrics from there also.
+Siddharth Pg (You):  And the source repositories, obviously, the platform will have access to, because when we connect the ASRE to the organization, uh, that's when, you know, it will have access to the repository as well, because it will be working in a sandbox environment to fix the code error. So it will have access to the source repositories.
+Siddharth Pg (You):  And whenever, uh, and because it will have access to all of these things, whenever a failure occurs, it can basically show the engineer how it got there. It can show that guy, that person, all the proofs.
+Siddharth Pg (You):  So then the engineer can, you know, inspect those specific logs and see if it was a deployment issue. So the knowns are that, um, the deployment histories, source repositories, and all the logs, metrics, and traces exist, right?
+Siddharth Pg (You):  And, um, that is a known. And the unknowns for this question is: how could the platform access deployment history and source repositories?
+Siddharth Pg (You):  Hmm.
+Siddharth Pg (You):  Hmm.
+Siddharth Pg (You):  Hmm. The unknown is, uh, hmm, I don't think there is any unknown, because this is, like, a specific question.
+Siddharth Pg (You):  So let us leave it at that. Next question to put down: real production incidents contain sensitive information and are difficult to reproduce.
+Siddharth Pg (You):  Should the initial implementation use real incidents or sanitize synthetic fixes?
+Siddharth Pg (You):  Hmm. Hmm.
+Siddharth Pg (You):  I mean, see, real production incidents contain sensitive information, which is true, but then that is the whole point of this ASRE, right?
+Siddharth Pg (You):  This is going to be specific to the, I mean, organization. It's going to be a confidential thing.
+Siddharth Pg (You):  This ASRE, so whatever sensitive information they have, it will be within the organization, even if the ASRE is having access to it. And that is the whole point of it.
+Siddharth Pg (You):  The, the fix, whatever the agent is doing, it should work in production, right? If it is doing synthetic fixtures, sanitizing them, then there's a chance that they will not work in production again, right?
+Siddharth Pg (You):  So the initial implementation should use real incidents only. Okay.
+Siddharth Pg (You):  Um, real production incidents contain sensitive information. Yeah.
+Siddharth Pg (You):  So the initial implementation should use real incidents, because that is the whole point of fixing an error. You are trying to fix something real.
+Siddharth Pg (You):  You are not trying to, you know, fix something in a fake, sanitized environment, right? You want to reproduce that real environment so you can realistically solve that error with proof, with evidence of how you it got there.
+Siddharth Pg (You):  So, yeah, the initial implementation will use real incidents.
+Siddharth Pg (You):  Next is the scope: stakeholders expect a sophisticated dashboard, but the engineering team has limited time. Should the first version operate using only a command line interface and HTTP API?
+Siddharth Pg (You):  Hmm.
+Siddharth Pg (You):  Yeah. I think, yeah, the first version will be able to operate on a CLI and a HTTP API, because, um, that's the entire, uh, point.
+Siddharth Pg (You):  Because our ASRE will be deployed in, in some cloud, and it will have access to all the logs, traces, metrics, uh, metrics, everything. And, um, it will, it will have access to all of those things.
+Siddharth Pg (You):  So whenever an engineer is trying to, uh, you know, whenever there's a production error and whenever the ASRE is trying to work on it, it will work on its cloud, and it can give information on the CLI and HTTP API, right? So, yes, that will totally work.
+Siddharth Pg (You):  The first version will operate, could operate using the CLI and HTTP API, uh, especially for the technical people. And for the stakeholders, like the sophisticated dashboard, they could easily be implemented on top of CLI and HTTP API.
+Siddharth Pg (You):  That's just an addition. But, yeah, the first version will operate only using a CLI and HTTP API.
+Siddharth Pg (You):  Next is question 2.9: the team is considering deploying the application on Kubernetes. Even though the initial workload is small, what operational problem would Kubernetes solve, and is that problem present yet?
+Siddharth Pg (You):  Consider deploying the application on Kubernetes. Even though the initial workload is small, what operational problem would Kubernetes solve, and is that problem present yet?
+Siddharth Pg (You):  Hmm.
+Siddharth Pg (You):  I mean, the whole, hmm, see, uh, Kubernetes is used for containerization.
+Siddharth Pg (You):  So whenever there are multiple services who, which are trying to scale up, it just containerizes them and scales up and scales them down individually. So, considering deployment, the, uh, and is that problem present yet?
+Siddharth Pg (You):  I mean, the operational problem which Kubernetes is going to solve is the containerization of every service. Let's say, if our ASRE is trying to have 10 sandboxed environments, right, and, um, each one needs its own resources and its own compute, right?
+Siddharth Pg (You):  So I think that problem is unknown right now. Okay.
+Siddharth Pg (You):  Because we don't know the kind of problem that is going to arise in the future. You know, the error could be just some external service error and not even be related to our code.
+Siddharth Pg (You):  Or it could be a huge error in the code, and maybe the ASRE needs, like, 5 different sandboxed environments to fix it. So having Kubernetes is crucial, because we don't know the type of production error which our agent will, you know, um, come across.
+Siddharth Pg (You):  But, um, yeah, I think initial workload is small, but we don't know when the workload can grow up, when the error can grow up, right? So I think having that capacity to support bigger errors and bigger sandboxed environments is important, right?
+Siddharth Pg (You):  Uh, so that problem is not present yet, but it is unknown.
+Siddharth Pg (You):  The problem could occur in the future. Big errors could occur in the future.
+Siddharth Pg (You):  That's when we'll need multiple containers to have sandbox environments and, you know, fix the errors efficiently without the agent losing context and stuff. So that's that.
+Siddharth Pg (You):  Yeah.
+Siddharth Pg (You):  The next question is 2.10: the engineers propose splitting every component to an independent microservice. What problems would this introduce, and does this initial workload justify them?
+Siddharth Pg (You):  Hmm.
+Siddharth Pg (You):  The problems which, uh, the engineers propose splitting every component to an independent microservice, what problems would this introduce?
+Siddharth Pg (You):  I mean, one problem would be the deployment side of it. When you want to deploy each of these microservices individually, that could be a problem.
+Siddharth Pg (You):  Could be. It's a possibility.
+Siddharth Pg (You):  And how these microservices coordinate and communicate with each other. Because whenever there is a production error and whenever the agent is trying to fix something, it is, it will go back and forth between the logs and the error, because it needs proper evidence, proper trace of the error, right?
+Siddharth Pg (You):  From the logs to the metrics to the component, the fix it is applying. So it needs a proper trace which it has to show the engineer, right?
+Siddharth Pg (You):  So when it is trying to go back and forth between microservices, that could be a problem in the communication of these microservices.
+Siddharth Pg (You):  And, um, what problems would this introduce, and does the initial workload justify them?
+Siddharth Pg (You):  The initial workload might not need a microservice.
+Siddharth Pg (You):  The initial workload could be written down by a monolith, right?
+Siddharth Pg (You):  And then we can easily convert that into a microservice, because then we'll also be clear about how these components communicate with each other, right?
+Siddharth Pg (You):  So the initial workload doesn't justify a microservice architecture.
+Siddharth Pg (You):  I think monolith is much better. So then no one knows that the initial workload is going to be small and not, like, huge level.
+Siddharth Pg (You):  And for this, we wouldn't need a microservice architecture. And the unknown is how these components communicate with each other and how they coordinate with each other, because we'll know that after we build the agent, right?
+Siddharth Pg (You):  And once we know that, then we'll, you know, be having more clarity on how we can split it into microservices. So I think it should be in the extendable format, rather than, you know, going with microservices first.
+Siddharth Pg (You):  Next to question 2.11: the initial implementation requires an AI model. The team is considering training its own model.
+Siddharth Pg (You):  What capabilities would justify developing a custom model?
+Siddharth Pg (You):  Okay.
+Siddharth Pg (You):  Considering training its own AI model, what capabilities would justify developing a custom model? I mean, look, the capabilities, uh, might not be that, um, I mean, the whole point of using a custom model is to fine-tune it to the, uh, specific type of errors, like the code errors you get or the deployment errors you get, right?
+Siddharth Pg (You):  And also fine-tuning it based on past experiences which the organization has, or, you know, which the organizations generally have, right? Like, it could be server configuration and deployment, Docker issues, code issues, and dependency issues.
+Siddharth Pg (You):  It could be any of those, right? So the team is considering training what capabilities would justify developing a custom model.
+Siddharth Pg (You):  I mean, if the custom model is cheaper, right, including the training and the usage, that is one factor which would justify a custom model. And next is, uh, if the custom model has, hmm, I think cost is one major factor.
+Siddharth Pg (You):  But I think in the initial years, uh, having an AI model is better than a custom model, because the initial years we don't know, we don't have historic data yet.
+Siddharth Pg (You):  So what are we going to fine-tune the model on? What are, what is our custom model going to be fine-tuned on, right?
+Siddharth Pg (You):  So it's going to be, like, blind fine-tuning. We need some evidence.
+Siddharth Pg (You):  We need some, uh, resources to be able to fine-tune. We need proper data to fine-tune a custom model.
+Siddharth Pg (You):  So, hmm, so the initial implementation can be done with an AI model.
+Siddharth Pg (You):  And then the capabilities which could justify developing a custom model is one is the cost saving.
+Siddharth Pg (You):  One is the data, because production-level incidents have sensitive information. The custom model will help the data to stay within the organization.
+Siddharth Pg (You):  So that's, that is another major factor. Like, its capacity to keep the data within the organization, and its capacity to save cost.
+Siddharth Pg (You):  And, uh, I think these two factors, because it's AI, ASRE, uh, yeah, I think every organization has their own kind of errors and their own style of writing code.
+Siddharth Pg (You):  And I think the capacity to adapt to that organization, right, like, the context of their style, their tone, the way they write code, the way they solve errors. Bigger AI models will not have this context, but then the custom model can be given this context by fine-tuning it.
+Siddharth Pg (You):  So these are the major capabilities which would justify developing a custom model. Next to 2.12: the team wants to operate its own GPU infrastructure.
+Siddharth Pg (You):  What workload cost or control requirements would justify this investment? GPU infrastructure.
+Siddharth Pg (You):  What workload cost or control requirements would justify this investment? Hmm.
+Siddharth Pg (You):  I mean, the workload is when the, uh, it could be due to high context cost.
+Siddharth Pg (You):  Cost also when okay, I need more clarity on question 2.12.
+Siddharth Pg (You):  Question 2.13: several organizations may eventually use this platform with technical and security requirements for multi-tenant operation and introduce, right? Several organizations may use this platform with technical and security requirements for multi-tenant operation and introduce.
+Siddharth Pg (You):  Okay. So one technical requirement would be the scalability and the maintainability, right?
+Siddharth Pg (You):  Because multiple organizations would be using it. How we scale each and every organization, how we are maintaining it for each one of them, right?
+Siddharth Pg (You):  Because one organization could be having huge errors and the other could not be having huge errors. Both of these have to be given their own time or their own attention by the agent.
+Siddharth Pg (You):  So how we scale it for multiple different organizations. How we, how we are able to maintain the agent for multiple different organizations, right?
+Siddharth Pg (You):  And, uh, the traceability part, how we are able to give traceability to independent organizations, right? That's the thing.
+Siddharth Pg (You):  And, um, coming to the security requirements, that is, the agent should be able to keep every organization's data secure, right?
+Siddharth Pg (You):  The agent should not be using data from other organizations. Like, it should not get influenced from the training, I mean, the examples of other events, other errors, right?
+Siddharth Pg (You):  So the agent should only be restricted to the current organization's errors and their context and their product, everything. The agent should not get influenced by other, uh, organizations.
+Siddharth Pg (You):  So I think context management, memory management, and also the security protocols which independent organizations might have. Every organization might have different security protocols.
+Siddharth Pg (You):  So I think the AI agent should follow those strictly.
+Siddharth Pg (You):  And question 2.14: the AI can generate a repair, but the team is not ready to let it modify production. How could execution be restricted to a disposable environment?
+Siddharth Pg (You):  Yeah, that is the whole point of the, that is the whole MVP which we made from the start. The agent will identify the error from production, right?
+Siddharth Pg (You):  It will not modify production. So how it is going to do it is, there is some error in production.
+Siddharth Pg (You):  The agent traces the error, checks the logs, checks the traces, checks the metrics. Isolates the part of code or any part which could have produced that error.
+Siddharth Pg (You):  It isolates all of those services. And then it creates a sandboxed environment and fixes that error, right?
+Siddharth Pg (You):  This is a disposable environment. So what we mean by sandboxed environment is an environment which have, which has all the capacities, capabilities to may reproduce that error in that isolated component.
+Siddharth Pg (You):  And also the environment which gives it enough freedom to be able to test that fix. This is a sandboxed environment without affecting the other parts of the code.
+Siddharth Pg (You):  So we are isolating the error. We are fixing it in isolation in a new sandbox environment, giving it all the required dependencies to work so that whenever our agent tests it, right, that's when it knows the fix has worked, right?
+Siddharth Pg (You):  So that's when the execution can be restricted to a disposable environment. So the agent will work in its own environment, will give the code access to dependencies which it needs to work in that isolated environment.
+Siddharth Pg (You):  So we can exactly reproduce how, you know, how, um, we can reproduce if the fix worked or not, or we can reproduce the error.
+Siddharth Pg (You):  Next is the constraints.
+Siddharth Pg (You):  2.15: the organization has a limited initial infrastructure budget. How should infrastructure spending be bounded?
+Siddharth Pg (You):  Hmm. I mean, look, right now the infrastructure.
+Siddharth Pg (You):  So whatever infrastructure there is, like the monolith or microservice architecture, or when we are talking about the GPU infrastructure, or when we are talking about custom, custom building AI models, so all of this should be, you know, it should be modular, right?
+Siddharth Pg (You):  We don't want to build a microservice architecture right from the start. We don't want to have custom-built models and custom GPU infrastructure right from the start.
+Siddharth Pg (You):  We first have to identify the need for something, right? Since we are starting small, we are starting with the monolith architecture.
+Siddharth Pg (You):  And when we feel the need to scale it up, when we feel like there are bigger errors, or when we feel like, uh, each component needs, like, its own service, like the microservice architecture, that's when we can upgrade. And that is what justifies the shift also, right?
+Siddharth Pg (You):  Uh, so whatever infrastructure choices we currently make, they should be the baseline which we will extend upon in the future. So the initial budget should be allotted to the baseline infrastructure, and then the budget can be assigned to those parts where there is a need to extend the baseline.
+Siddharth Pg (You):  Next is question 2.16: every incident requires several model calls. How could you establish an acceptable model expenditure per incident?
+Siddharth Pg (You):  Okay. Yeah, every incident requires several model calls.
+Siddharth Pg (You):  How would you establish an acceptable model expenditure per incident? Cool.
+Siddharth Pg (You):  So I think, uh, we're going to have, um, the organization definitely they'll have some sort of budget to the AISRE, right?
+Siddharth Pg (You):  Per incident, they would have a budget per incident which will be calculated based upon the historic data, right? And, uh, historic data and how much they're willing to allocate per incident, and an acceptable model expenditure per incident.
+Siddharth Pg (You):  I think this question also I need clarity on. 2.16.
+Siddharth Pg (You):  Next is 2.17: the organization experiences sudden traffic spikes, and multiple services can fail simultaneously. How many concurrent engines should the system support?
+Siddharth Pg (You):  Right. So the system should be able to support, um, two, two major, uh, incidents concurrently.
+Siddharth Pg (You):  I mean, the initial system, right? Because since we are having a monolith architecture right now, the initial system, the organization, I mean, the concurrent, two concurrent incidents, major incidents should be good.
+Siddharth Pg (You):  Next is 2.18: some investigations require several minutes to collect evidence and evaluate hypotheses. How long should investigation be allowed to run?
+Siddharth Pg (You):  Okay, cool. So the known is that, yes, it takes several minutes to collect all of these things.
+Siddharth Pg (You):  The unknown is how long should investigation be allowed to run. So this also depends upon how much time usually a patch takes, right?
+Siddharth Pg (You):  This depends upon historic data again. So based upon the data, we'll be calculating this average, uh, time which the agent is allowed to run.
+Siddharth Pg (You):  Because it cannot be a static number. This number has to be backed by evidence and data, right?
+Siddharth Pg (You):  So we take the average time of the incidents, average time an on-call engineer used to spend, and average time AI models usually spend.
+Siddharth Pg (You):  And we kind of, you know, come, we derive a figure which the agent will be given, like the minimum threshold which it, which it is allowed to run for. Next is 2.19: the model provider becomes unavailable during an incident.
+Siddharth Pg (You):  How should the platform behave? Right.
+Siddharth Pg (You):  So if the model provider is unavailable during an incident, uh, based upon the criticality of the error, which will be chosen by the engineer, and based upon the time, right? Since we'll be assigning some time for every investigation, and based upon the threshold of that, if the model provider, um, if it is reaching that time threshold and the model provider is still, still unavailable, then I think the platform should stop giving false answers to the on-call engineer.
+Siddharth Pg (You):  I mean, like, it shouldn't falsely say that it is working or it is looking at past incidents. It should directly say that it is waiting for the model provider.
+Siddharth Pg (You):  And once that threshold is crossed, I mean, the investigation time which we are giving to the agent, once that is crossed, then the agent should be notifying the, the team, the on-call engineer that once the error is occurring, the model provider is unavailable. So whatever error there is that is, the model provider becomes unavailable.
+Siddharth Pg (You):  The agent should, should show that and should not give false answers that it is processing the error or something like that.
+Siddharth Pg (You):  So the platform should wait for the threshold amount of time which we were, which we have discussed earlier. And once it crosses that threshold, it should notify the engineers and pause the working, I mean, pause the fixing of the error.
+Siddharth Pg (You):  Question 2.2: several architectural requirements have not yet been validated. How would you distinguish fixed requirements from assumptions?
+Siddharth Pg (You):  Right. I mean, how would you distinguish fixed requirements from assumptions?
+Siddharth Pg (You):  Look, assumptions are something which do not have a specific metric associated with it. Like, let's say if there is an error in production, no one knows how much time that error will take to solve, right?
+Siddharth Pg (You):  Because errors are not, usually not what they look like. Like, they could be connected to some other service which has a bigger error.
+Siddharth Pg (You):  So no one can, you know, estimate the time taken to solve an error. It's like a surprise.
+Siddharth Pg (You):  So the time metric here is uncertain.
+Siddharth Pg (You):  So this is an assumption, like, that the error could be this, the error could be X, the error could be Y. We are making assumptions because we don't yet know until it is actually solved, until it is actually investigated.
+Siddharth Pg (You):  We don't know what the exact error that is. So that's an assumption, right?
+Siddharth Pg (You):  And the fixed requirements are, you know, that the entire process of investigational error, you check logs, you check traces, matrices, then you trace, you isolate that component, you create an isolated sandbox environment, you fix the error, then you notify the engineer, all of these things.
+Siddharth Pg (You):  So this is a fixed requirement. Like, the entire journey of the AI agent, of the AISRE, this is a fixed requirement, right?
+Siddharth Pg (You):  Because every error needs this, these steps. So this is fixed.
+Siddharth Pg (You):  So anything related to time, or anything related to the nature of the error, anything related to how it will behave in production, all of these are assumptions, right? And the major distinguishing factor will be, I think, um, the time.
+Siddharth Pg (You):  If something has a fixed time associated with it, then I think it's a fixed requirement. Because if, let's say, fetching logs is taking 2 minutes, that is usually a fixed number because you already have your monitoring platforms and, uh, logs are always available.
+Siddharth Pg (You):  That is there. So these are all fixed requirements.
+Siddharth Pg (You):  But when someone says to you, "How much time does it take to identify the errors from the logs?" that is again an assumption, that on an average it is this much time.
+Siddharth Pg (You):  So one major distinguishing factor is the time taken. If something has a fixed time associated with it, then it is like a fixed requirement.
+Siddharth Pg (You):  And if something is uncertain, then it is like an assumption, right?
+Siddharth Pg (You):  And, um, another fixed requirement is from assumptions.
+Siddharth Pg (You):  I mean, architectural requirements. Yeah, like even the monolith versus microservice architecture.
+Siddharth Pg (You):  See, we have to support some kind of architecture. So monolith is the baseline.
+Siddharth Pg (You):  It is easier to implement as well, right? It is a fixed requirement.
+Siddharth Pg (You):  But is microservice needed? It is not a fixed requirement.
+Siddharth Pg (You):  It is something which we extend upon. As I said earlier, monolith is the baseline which we extend upon.
+Siddharth Pg (You):  So when we feel the need to extend upon, when we feel like monolith is not efficient enough or it is taking too much time, uh, or when we feel like, uh, there are too many services and it's hard to, you know, group them into one monolith, that's when we extend to microservice.
+Siddharth Pg (You):  So microservice at the initial point is an assumption because we don't have enough evidence or enough, uh, proof that monolith is not enough, right?
+Siddharth Pg (You):  So I think evidence and proper historic data is what helps distinguish between fixed requirements from assumptions, right? And, uh, even when we spoke about the custom AI model versus custom model versus a general AI model, we don't know yet.
+Siddharth Pg (You):  We don't want to be building a custom model right off the bat because we need data for it. We need the need for it, if that makes sense.
+Siddharth Pg (You):  So one distinguishing factor is the data. The metrics.
+Siddharth Pg (You):  The metrics which shows that the fixed requirements are failing. And that's when we need to upgrade.
+Siddharth Pg (You):  So until and unless we have enough evidence backing the support for upgrading, the upgrading, the next-level stuff would all be an assumption.
+Siddharth Pg (You):  So now talking about the decisions and assumptions.
+Siddharth Pg (You):  Question number 2.21: the team requests a decision to use PostgreSQL, but the choice is based on a unverified assumption about data volume.
+Siddharth Pg (You):  How would you distinguish this architectural decision from the assumption behind it?
+Siddharth Pg (You):  Okay. So if the decision has been made to use PostgreSQL, then the assumption would be that the data is in structured format, right?
+Siddharth Pg (You):  And then the data could be represented properly in a tabular format with, you know, complex relationships and textual format rather than JSON and other forms of data, like, let's say, images or, uh, other things. But, um, how would you distinguish this architectural decision from the assumption behind it?
+Siddharth Pg (You):  But this choice is based on unverified assumption about data volume, right? So the data volume, there could be lots and lots of data.
+Siddharth Pg (You):  There is lots of data in the logs, right? And storing that kind of data in an SQL database is totally not favorable.
+Siddharth Pg (You):  Because tabular column, I mean, basically tabular data storage, that is, that makes the entire data unreadable because the logs, the metrics, the, you know, everything. There are a lot of logs.
+Siddharth Pg (You):  And storing all of those in a table will make the search, retrieval, and traceability very, very inefficient. So, uh, and also when, uh, our platform is basically like a continuous growing database, right?
+Siddharth Pg (You):  So in the future, when it has to look at historic failures and then try to get out the similarities between historic failures and current failures, I think having a Postgres database, the similarity search, when you do the similarity search, that will be very, very inefficient if you use Postgres data, uh, database. So architectural decisions from the assumption behind it.
+Siddharth Pg (You):  Yeah. So if they have chosen Postgres SQL, that means the assumptions they have made are that the data will be, could be represented properly in a tabular format and could be, you know, properly, uh, handle efficient search, retrieval, and lookup operations efficiently.
+Siddharth Pg (You):  I think those will be the assumptions behind the PostgreSQL decision. But, um, yeah, I think since it's an unverified assumption about data volume, I think first analyzing the data volume and what are the use cases of the data volume in the future.
+Siddharth Pg (You):  Like, how do you want to use the data in the future? When do you want to search?
+Siddharth Pg (You):  When do you want to look up? When will you be needing?
+Siddharth Pg (You):  So based upon the use cases, based upon the requirements we need from that data volume, that's how the assumptions should be made. So I think the first step is analyzing what kind of data it is, what are the important parts of it, what are not the important parts of it, how can do, how can they be stored, how can efficient retrieval operations take place from that storage format.
+Siddharth Pg (You):  I think all of these needs to be analyzed first. So I think that's how I will separate the architectural decision from the assumption.
+Siddharth Pg (You):  So, yeah.
+Siddharth Pg (You):  Next is question 2.22: an assumption about model availability turns out to be false after implementation. Which assumptions could invalidate the architecture if they change?
+Siddharth Pg (You):  Okay. One assumption.
+Siddharth Pg (You):  Let's start from the base. Let's start from the initial point.
+Siddharth Pg (You):  Let's start with the logs metrics, right? The assumption we have making is logs and metrics are always, always available.
+Siddharth Pg (You):  This is true in 99.9, this is true in 100% of the cases where they have proper monitoring systems. But, yeah, that's still an assumption, right?
+Siddharth Pg (You):  Because we are still not working with any organization. So that is one assumption which, if it goes wrong, will destroy our entire workflow because the agent will not even get a starting point to start its investigation.
+Siddharth Pg (You):  That is point number one. Point number two is, um, when the agent lists out all the errors and the first point of human contact where the human has to assign the priorities based upon the errors which are listed by the agent, that we are assuming that a human is always present there.
+Siddharth Pg (You):  So in that case, if the human is not present at the first point of contact, then the agent will not be able to decide on the priority basis whether it will not get approval whether the priority if it assigned is correct or not. So that could be another failure mode if that assumption is false, that the human is not present.
+Siddharth Pg (You):  I mean, that the human is present. If the human is not present, then that again breaks the flow.
+Siddharth Pg (You):  And then another assumption is, um, uh, the model availability. That is, again, we are assuming that the external server, external model which we are using is always available.
+Siddharth Pg (You):  So if that's not available, then our agent will not be even able to investigate the logs. So that again is a major break in flow.
+Siddharth Pg (You):  So that is assumption number three. And the invalidate the architecture, right?
+Siddharth Pg (You):  So three, and then also after the sandboxing, fixing, the testing of the fixture is done, uh, I think when the agent, the second point of contact with the human, second and the final, we are assuming that the on-call engineer will be present to approve the changes.
+Siddharth Pg (You):  That is another architectural, uh, well, I mean, if the on-call engineer takes more time, or if there is no on-call engineer at all, that would also be a change in architecture. These four assumptions.
+Siddharth Pg (You):  And also, um, I think when the, um, I think these are four major categories of assumptions which could change the architecture if the assumptions change.
+Siddharth Pg (You):  Uh, question number 2.23: multiple engineering decisions remain unresolved. How would you record these decisions?
+Siddharth Pg (You):  They are rational. They are owners on the conditions required to validate them.
+Siddharth Pg (You):  Okay.
+Siddharth Pg (You):  Um, yeah, multiple engineering decisions are yet unresolved. And since this is a solo project, I will be recording these unresolved decisions.
+Siddharth Pg (You):  And, uh, the owner of all of the decisions is me. And the conditions required to validate them.
+Siddharth Pg (You):  Suppose, let's say, the one of the engineering decisions was about using the Postgres SQL database, right? And I mentioned that we first need to investigate the data volume.
+Siddharth Pg (You):  We first need to analyze what kind of use cases we have with the data volume. And then we can go ahead and decide upon the database, right?
+Siddharth Pg (You):  So every such decision needs to have a strong evidence which supports the use of that decision which we have made. Like in our Postgres example, right?
+Siddharth Pg (You):  So that is how every decision will be backed. Every decision will be backed by its own requirement, right?
+Siddharth Pg (You):  So any random decisions, like using Postgres or using vector, will not be taken without any proper evidence, right? So I will properly show that why Postgres cannot be used and why we need another database or something like that for all the decisions.
+Siddharth Pg (You):  So I own all the decisions. And the validation is the pure metric which supports the use of that decision rather than humans to validate it.
+Siddharth Pg (You):  I will give proper metric which shows the support for that decision, right? And, um, yeah.
+Siddharth Pg (You):  So the rational, I think I've already answered that. Yeah, that should be it with layer two.

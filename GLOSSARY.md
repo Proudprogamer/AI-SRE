@@ -1,0 +1,73 @@
+# AI SRE
+
+The shared language for the AI SRE platform: the people, the things they act on, and the states an incident moves through. Terms come from decisions recorded in Layer 1 and Layer 2.
+
+## People and organizations
+
+**Organization**:
+A company that uses the platform. One **Organization** contains many **Teams**, and the platform serves several **Organizations**.
+_Avoid_: client, customer team, tenant (except when talking about isolation between **Organizations**)
+
+**Team**:
+A group of engineers inside an **Organization** that owns one part of the product.
+_Avoid_: organization, engineering organization
+
+**On-call engineer**:
+The engineer of an **Organization** who, at a given time, receives **Incidents**, verifies their **Priority** and approves or rejects **Fixes**.
+_Avoid_: owner, service owner, repository head, "the team"
+
+## Incidents
+
+**Incident**:
+A failure in an **Organization's** production that the platform investigates.
+_Avoid_: alert, bug, error (an alert is what announces an **Incident**)
+
+**Real incident**:
+An **Incident** that occurred in a production environment, including a builder's own production test deployment.
+_Avoid_: live incident, synthetic incident, fixture
+
+**Incident record**:
+The platform's own record of one **Incident**: its evidence, hypotheses, actions, tests and human decisions. The platform owns it; similar past **Incidents** are found among **Incident records**.
+_Avoid_: incident log, history
+
+**Raw signals**:
+The logs, metrics and traces held by an **Organization's** monitoring systems. The platform reads them and does not own them.
+_Avoid_: telemetry data, logs (when the record is meant)
+
+**Priority**:
+The urgency of an **Incident**, proposed by the platform and decided by the **On-call engineer**. Deciding that an alert is noise is part of deciding **Priority**.
+_Avoid_: severity, criticality
+
+**Fix**:
+A change built and tested by the platform outside production, waiting for the **On-call engineer's** approval.
+_Avoid_: patch, repair, solution
+
+**Fix branch**:
+A separate branch in an **Organization's** codebase, created by the platform, that holds one unapproved **Fix**. It is not merged until the **On-call engineer** approves, and engineers, not the platform, merge it.
+_Avoid_: patch branch, working copy
+
+**Sandbox**:
+An environment built around an **Organization's** existing codebase, not a copy of it, that recreates what is needed to reproduce a failure and test a **Fix**. It is thrown away once the **Fix** is approved.
+_Avoid_: disposable environment, test environment, safe copy
+
+**Recovered**:
+The state in which the defect behind an **Incident** is gone: the services are back up and no longer report errors.
+_Avoid_: resolved, restored
+
+**Paused**:
+The state of an **Incident** while it waits for a human or for the model. A **Paused** **Incident** does not change the architecture.
+_Avoid_: stopped, failed
+
+**Architecture break**:
+A condition under which the platform's flow can no longer produce a trustworthy **Fix**, such as missing **Raw signals** or a failure that cannot be reproduced in a **Sandbox**.
+_Avoid_: outage, crash
+
+## Time
+
+**Human baseline**:
+The time humans took to resolve comparable past **Incidents**, as recorded by the **Organization**.
+_Avoid_: average time, historic time
+
+**Investigation limit**:
+The longest the platform may work on one **Incident**, set at the **Human baseline**. Time the **Incident** spends **Paused** waiting for a human does not count.
+_Avoid_: minimum threshold, timeout, time threshold
