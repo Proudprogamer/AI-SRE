@@ -1,6 +1,6 @@
 # AI SRE
 
-The shared language for the AI SRE platform: the people, the things they act on, and the states an incident moves through. Terms come from decisions recorded in Layer 1 and Layer 2.
+The shared language for the AI SRE platform: the people, the things they act on, and the states an incident moves through. Terms come from decisions recorded in Layers 1 to 3.
 
 ## People and organizations
 
@@ -34,6 +34,14 @@ _Avoid_: incident log, history
 The logs, metrics and traces held by an **Organization's** monitoring systems. The platform reads them and does not own them.
 _Avoid_: telemetry data, logs (when the record is meant)
 
+**Performance degradation**:
+An **Incident** in which the service still answers but too slowly for its users, such as response time rising from 100 ms to 8 seconds. It is still an **Incident**, and its **Priority** is decided like any other (Layer 3, D13).
+_Avoid_: optimization problem, "not an incident"
+
+**Partial outage**:
+An **Incident** in which a fraction of requests fails while the rest succeed, as opposed to a complete outage, in which every request fails.
+_Avoid_: degraded mode (when failures are meant)
+
 **Priority**:
 The urgency of an **Incident**, proposed by the platform and decided by the **On-call engineer**. Deciding that an alert is noise is part of deciding **Priority**.
 _Avoid_: severity, criticality
@@ -57,6 +65,10 @@ _Avoid_: resolved, restored
 **Paused**:
 The state of an **Incident** while it waits for a human or for the model. A **Paused** **Incident** does not change the architecture.
 _Avoid_: stopped, failed
+
+**Escalation**:
+Handing an **Incident** to the **On-call engineer** for a decision because the platform cannot go further: every hypothesis was contradicted, evidence ran out, the **Investigation limit** was reached, or **Fix** attempts loop without progress. It carries what was checked, what was ruled out and what is missing. Being **Paused** is not an escalation (Layer 3, D14).
+_Avoid_: notification (a notification tells; an escalation hands over a decision)
 
 **Architecture break**:
 A condition under which the platform's flow can no longer produce a trustworthy **Fix**, such as missing **Raw signals** or a failure that cannot be reproduced in a **Sandbox**.
