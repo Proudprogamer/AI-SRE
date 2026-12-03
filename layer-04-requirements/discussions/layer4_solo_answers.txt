@@ -1,0 +1,568 @@
+Speaker 1: Okay, starting with layer 4.
+Speaker 1:  Um, 4.1 functional requirements and engineers have met an incident with the platform. What sequence of operations should happen after the submission?
+Speaker 1:  Right, so um, if I reframe it, it's basically: whenever the engineer submits an incident to the platform, or in our case when the platform sees an incident, what sequence of incidents should the platform take after it has captured the incident?
+Speaker 1:  Right, cool. So at this point, the knowns are the logs and the metrics, and the incident, and along with a detailed versioning of which, you know, endpoint broke and which region of the endpoint broke, and all of those details about the failure, right?
+Speaker 1:  Whatever in the—whatever the logs contain, and also the deployment version number, etc., and all of those things. These are the knowns, uh, which we've also discussed about in the previous layers.
+Speaker 1:  And the unknowns are the root cause of the failure. I mean, the logs kind of show us the knowns kind of tell us, like, where the error could be, but we still have to analyze the logs, right?
+Speaker 1:  In order to isolate the error, so at this point, at the starting point, the unknown is the root cause of the error, and the unknown is also that if there is a potential fix for the problem or not, that is also an unknown at this point, because we don't yet know if it could be fixed or not.
+Speaker 1:  And, um, yeah, I think those are the knowns and unknowns, and speaking about.
+Speaker 1:  The sequence of operations, so the first thing: whenever there is an incident, the platform should first gather all the evidence, evidences which it has. It could be the logs, the metrics, and the detail, you know, a health check of each and every service, and how is the memory looking like, and, you know, basically the entire telemetry from the monitoring system.
+Speaker 1:  And after that, it should basically—you know, do the analysis part, where it checks and tries to analyze what the problem could be, whether it could be in a component or it could be in a dependency, etc. So the analysis takes place.
+Speaker 1:  After the analysis, it forms a bunch of hypotheses about the incident.
+Speaker 1:  Right, so there could be a few hypotheses which it forms, and with the help of these hypotheses, it basically ranks the errors, right? Uh, priority-wise, and after it does that, it weights for the on-call engineer to verify the ranking of the errors.
+Speaker 1:  Right, after the on-call engineer verifies the ranking of the errors, then the model goes ahead and starts fixing each of them, starts verifying each of the hypotheses, basically, from the top to bottom according to the rank approved by the—I mean, according to the priority approved by the on-call engineer. And then it creates the sandbox environment, it fixes each of the errors, verifies the hypotheses, it either agrees with the hypotheses or contradicts with the hypotheses, so that's how it rolls out all of its hypotheses.
+Speaker 1:  And then after that, there are, uh, two possible outcomes: one is the fix was successful, uh, that is, it—the system ran independent tests, and, you know, the fix was successful, then it waits for the on-call engineer's approval, and then the engineer deploys it to production. And the second path is that the fix was not successful, and the AISRE, it tried creating a bunch of more hypotheses, but, you know, it ended up, uh, not able to fix the errors, right?
+Speaker 1:  This is when it must abstain, and it—it must escalate, that, you know, the current evidence, and the current scenario is not able to fix the error, and that is when it escalates to the on-call engineer.
+Speaker 1:  So this is the sequence from start to end.
+Speaker 1:  4.2: monitoring systems in the same alert multiple times. How should the platform prevent duplicate investigations?
+Speaker 1:  Yeah, so in 4.2, uh, as we've spoken earlier, layers that the monitoring systems responsibility is to remove duplicates. Right, so we assumed it as a responsibility of the monitoring system, but, um, let's say even if—I mean, that is an assumption, so the assumption could go wrong.
+Speaker 1:  So let's say if the monitoring system sends the same alert multiple times, the platform could prevent duplicate investigations by first, I mean, it obvi—it has the knowns, talking about the knowns, uh, the same knowns I spoke about in the question 4.1, the logs along with the versioning of the logs, along with the timestamp, and also along with the, you know, how each service—the utilization of the resources and, um, you know, uh, the usage of every service, so all of these things will get to the platform, right? Uh, which it will read from the monitoring system.
+Speaker 1:  So what it can do is, one is definitely the, uh, kind of error you could say, or let's say the service, you know, when in the analysis phase, when the SRE platform, the ASRE platform, when it analyzes what's going on, it has a few potential services which could have the error, right, or has a few potential dependencies which could have the error, or, you know, so on. So when, you know, multiple errors, support the same thing, I think the platform should, you know, independent—I mean, decide that, you know, all of these point to the same thing, right?
+Speaker 1:  And I think that's how it can remove duplicate investigations.
+Speaker 1:  Right, because let's say if, uh, the database service is already being investigated by one of the hypotheses, then I think it can prevent a new hypothesis from investigating the database service again. Right, so if a service is already being investigated by a hypothesis, then the platform can, you know, wait until that hypothesis is completed instead of creating more number of hypotheses around it.
+Speaker 1:  Right, so I think.
+Speaker 1:  That's how it can prevent duplicate investigations.
+Speaker 1:  Right, because, um, I mean, the known is the telemetry and the type of error, everything is known, and the unknowns are basically how, um, The unknown is basically like the root cause, that is definitely unknown, and.
+Speaker 1:  Um, the unknown from the platform's point of view is about the alert as well. Right, the platform doesn't know if the alert is the same or not, right?
+Speaker 1:  It will still treat every alert as an incident. So the.
+Speaker 1:  That's still unknown from the platform's point of view, I mean, from the AISRE, and I think, uh, that's how it should remove duplicate investigations as I mentioned previously.
+Speaker 1:  So moving to 4.3: an investigation is created without sufficient context to identify the affected application which information should be mandatory. Right.
+Speaker 1:  So if I reframe it, um, they basically say, yeah, investigation—so an investigation is created by the platform without sufficient evidence, uh, to, uh, basically identify which part of the application was affected.
+Speaker 1:  Right, so it's basically asking what information should be mandatory in order to create an investigation.
+Speaker 1:  Speaking about the knowns, or let's say the information which should be mandatory is, uh, one is definitely the telemetry, and whatever information the monitoring system is providing, as discussed from our previous layers, uh, along with the tracing ID of the request as well, the trace ID of the request, and, you know, the endpoint by region and all of those things which the monitoring service provides. Uh, the tracing is not provided by the monitoring service, uh, but it's a standard, uh, so uh.
+Speaker 1:  I could be wrong here, but yeah, I mean, the trace ID in the request, I think these should be mandatory per.
+Speaker 1:  Cause, um, and also.
+Speaker 1:  The information about the deployment changes, the versioning, and, uh, the recent code changes, the older code and the newer code. So that's how the agent can compare if the deployment had any issues.
+Speaker 1:  And also the config files, right, the config files, database migrations, all of these should be mandatory because once you're—you want to carry out an investigation on a hypothesis, the agent should be able to analyze everything in the scope of the application to fix that, right? It should also be having details about the service which is affected, and the other services which are in contact with it, you know, that's how proper fixing can be done.
+Speaker 1:  So every information which should be mandatory to provide a proper fix while ensuring that the rest of the application is also working fine, all of that should be mandatory and the unknown is basically um.
+Speaker 1:  The kind of error right the platform still doesn't know what is the root cause of the error and the platform also doesn't know if the fix will work or not right that will be decided in the future when the sandbox environment and the loops loops takes place I think that those are the knowns and unknowns for this and uh speaking about 4.4.
+Speaker 1:  Um。
+Speaker 1: Yeah, and speaking about 4.4, I.
+Speaker 1:  Investigation needs information from several external systems. Or should the evidence collection process works?
+Speaker 2:  Work.
+Speaker 1:  So if I reframe it, it basically means that whenever there's an incident which occurs, the AISRE, or you know, in general, an investigation, needs information from several existing systems. Right, it could be the logs, it could be the health checks, it could be— you know— external services like the database, the other APIs, etc.
+Speaker 1:  Right, where the engineer must collect data from. So how should this evidence collection process work?
+Speaker 1:  That's the question, and speaking about the knowns, um, the knowns are that— look, there are external systems.
+Speaker 1:  Majorly the monitoring system, right, which handle all the logs and also, you know, monitoring dashboards which show us health checks of different servers and also— I mean, services. And also, what are— what is, you know, nature of request, the— how the memory is being managed, and all of these things are shown by the dashboard.
+Speaker 1:  So that is the known, that, you know, there are external systems which provide detailed information. But the logs, traces, and metrics, and the unknowns are basically—
+Speaker 1:  Um— I mean, we.
+Speaker 1:  Are depending upon the monitoring system, so we are assuming that the monitoring system is working. Right, so that is an assumption we are making.
+Speaker 1:  We are assuming that the monitoring systems— whatever external systems there are— to monitor the application, all of them are working. So that is the assumption.
+Speaker 1:  Right, so an.
+Speaker 1:  I don't think there's any unknowns, because we're making an assumption. Right, so I mean, the evidence collection process should, as discussed in the earlier layers, it.
+Speaker 1:  Should, you know, the system must be able to read the data from the external monitoring systems.
+Speaker 1:  Right, and that's how the collection process will work. Whenever there's an instance, incident, so it grabs that timeframe and reads data— I mean, it grabs those logs and then reads data from that timeframe and also since it has access to all the deployment information with the versioning, and also recent commits, so I think, um, it can grab the responsible logs and then point that out to the recent deployments and, you know, the service which were down.
+Speaker 1:  During the incident.
+Speaker 1:  So I think that should be the evidence collection process.
+Speaker 1:  It's not really kind of like a process, because the monitoring systems provide all the needed evidence, but the first part of content should be the logs. I think the logs help set a, you know, a good starting point, and then from the logs we can, you know, try to localize the service which is causing the error and then we can maybe track the request and then reproduce the error in the sandbox or, yeah, that's a bit to the— I mean, those are the next steps, but I think evidence collection process is simple.
+Speaker 1:  The service can read— I mean, the system can read from the monitoring component, monitoring systems, 4.5, the agent identifies 3 possible causes for incident. How should these competing hypotheses be?
+Speaker 1:  The presented. Yeah, so if I reframe it, the agent basically— you know, whenever there's— whenever the incident occurs, the agent forms its own hypothesis, and if, let's say, there are 3 possible causes, 3 hypotheses, then how should these hypotheses be represented?
+Speaker 1:  That's the question. So at this point, the knowns are the system knows the entire logs and metrics, the telemetry of the application, and the system probably knows the possibility of the true root cause, a possibility.
+Speaker 1:  So that, and it has formed hypothesis, right? The hypotheses are known.
+Speaker 1:  And the unknown is we still do not know which hypothesis is true, and we do not— the unknown is that we do not know the system doesn't know the root cause, and the unknown is that the system doesn't know if any of these hypotheses will work or not.
+Speaker 1:  And the system basically, yeah, the system doesn't know if this hypothesis— if these hypotheses are sufficient or not.
+Speaker 1:  Right, so—
+Speaker 1:  Yeah, those are the ones that are known. Then speaking about the competing hypotheses, as I said earlier, I mean, that's how the SRE is working.
+Speaker 1:  You know, it tries to assign priorities based on whatever evidence it has gathered and based on the user impact of the incident. Right, that's how it calculates the priorities and also based on the timeframe and the, you know, number of requests failing and all of these metrics, you know, which the monitoring system provides.
+Speaker 1:  That's how it calculates the impact of the severity of the, you know, incident.
+Speaker 1:  And about the hypothesis, it's not kind of dependent on the agent on what it believes could be the strong fix. I think that's how it prioritizes.
+Speaker 1:  And that.
+Speaker 1:  Priority is then verified by the on-call engineer, right? So they'll be represented based upon the evidence which— and the impact calculation which the agent has done.
+Speaker 1: Speaking about 4.6, the system has collected evidence and needs to determine the most likely root cause: how should diagnosis be generated.
+Speaker 1:  So if I reframe this: once the incident has occurred and the system has enough evidence, um.
+Speaker 1:  Then how does the in system, you know, diagnose the root cause? I mean, how are the hypotheses generated, basically.
+Speaker 1:  So the known at this point are the evidence, and the probability or the possibility of, you know, the root causes.
+Speaker 1:  Because the system— you know— it.
+Speaker 1:  Okay, so I think the probability of the root causes is not yet known, because our diagnosis has not started yet.
+Speaker 1:  So yeah, that is not known. Yeah, so that's— that can be an unknown, right?
+Speaker 1:  Like, the kind of root cause it is.
+Speaker 1:  That is an unknown.
+Speaker 1:  And whether if that is fixable or not is also an unknown.
+Speaker 1:  Uh, right, so speaking about.
+Speaker 1:  How the diagnosis should be generated, okay, so the first thing is, based upon the evidence, which is the agent has, and based upon the trace— traces— which the logs are showing, like, you know, if all of them point to a database, service, or a code layer, or if they point to a, you know, configuration, so.
+Speaker 1:  I think, uh, that's how the hypothesis should be generated, right, because if it's a database, or if the logs are pointing somewhere to the database, that is— that's still opens up a wide range of possibilities.
+Speaker 1:  It could be something with the database itself, the database is down, or something with the configuration, or something with the code, which is handling the database connection, or something wrong with the connection pool, so they could still be multiple root causes.
+Speaker 1:  Right, so even if the logs show database error, or something like that, the root causes are still multiple, so I think the system can first form a bigger picture, like the database error, and then it can generate hypotheses of what could be the actual root cause. Like, as I said, once a database error, there could be other multiple other regions, which could have caused the actual error, so the agent can, you know, generate multiple hypotheses from the evidence, right, you know, like if the evidence, you know, has something like database down or not reachable, then I think the hypothesis could be, you know, supporting to, you know, external service down, but that doesn't mean the rest of the hypotheses are not— are ignored, right, the rest of the hypotheses are also considered so I think that's how the system can generate hypotheses and then diagnose and then run each hypothesis test each one in a sandbox environment after the on-call engineer approves the, uh, priority set by the agent or the system.
+Speaker 1:  4.72 hypotheses are conflicting, supporting evidence, how should the system evaluate and compare them?
+Speaker 1:  Okay, so um, if I reframe 4.7, saying once the agent for, uh, the agent has formed— I mean, the system has formed two hypotheses and both of them have conflicting evidence as well as supporting evidence, right, so there is some evidence which supports the hypothesis, and there is some evidence which, uh, conflicts the hypothesis, so how should the system evaluate and compare these?
+Speaker 1:  So if we speak about the knowns, the knowns are basically the evidence, so whatever evidence is required, the incident logs, everything, is known to the system.
+Speaker 1:  Right, and then—
+Speaker 1:  The unknowns remain same, as in the previous questions, that is, it doesn't know the type of error and doesn't know the root cause and it doesn't know if it is fixable or not, doesn't know if the hypotheses are sufficient or not.
+Speaker 1:  So speaking about how the system evaluates these.
+Speaker 1:  Hypotheses, to compare them, so if two hypotheses have conflicting and supporting evidence.
+Speaker 1:  I think the system can first pick one of the hypotheses of the two because that's how our model is also, I mean, that's how the system is created also, it picks one hypothesis and then tries to contradict it or, you know, fix it and then picks the next hypothesis, that's how it works.
+Speaker 1:  So if two hypotheses have conflicting, supporting evidence, that can pick any one of the hypotheses, uh, which, you know, whichever one the evidence is supporting to, and then it can rank the other hypothesis below it, okay, so since all the hypotheses will be tested anyways, right, so it doesn't matter as such like it doesn't need to compare both of these hypotheses because each one of them will be tested in the life cycle, and there will also be verified by the on-call engineer, so the evaluation of the hypothesis the comparison there is no comparison as such between the hypotheses, so uh, because they are, you know, ranked anyways, and then—
+Speaker 1: The AI cannot confidently identify root cause, and how should the system represent an encompassive diagnosis?
+Speaker 1:  So reframing it, uh, let's say if our system cannot identify root cause even after all the evidence, then how should the system represent that, you know, its diagnosis is incomplete and, you know, it is not able to conclude with the root cause.
+Speaker 1:  Let's say the knowns are, you know, basically the AI has reached the stage that means it already has all the evidence, and it has exhausted all of its evidence sources, and it has already formed all of its hypothesis, and already tested all of its hypothesis, so all of these are known, and unknown is the root cause, because it cannot confidently identify the root cause, so that is still unknown.
+Speaker 1:  Right, so the system can basically present, uh, the encompassive diagnosis to the engineer, that, you know, it has sense of evidence and it could not confidently conclude that, you know, it is this root cause, and it was not able to fix it. It can notify the on-call engineer, it can give the on-call engineer a, you know, trace of what it has done, right from the logs, what it has identified, and what, what component it has worked upon.
+Speaker 1:  Right, and so that, you know, even the engineer will be able to analyze how the.
+Speaker 1:  System traced the problem, and where the system failed in identifying the root cause.
+Speaker 1:  And also, I think, uh, the representation whatever the agent is giving this also you know.
+Speaker 1:  Shows the observability of the AI, of the SRE, you can say.
+Speaker 1:  Right, it has to be able to show each and everything which it has done, so that the engineer can clearly track what it is doing, and also, you know, they'll have right context of the incident before they take it into their own hands.
+Speaker 1:  So yeah, it can represent everything which it has done, and whatever hypothesis which it has formed, and then it can, you know, say that, uh.
+Speaker 1:  There is not enough evidence to confidently identify root cause.
+Speaker 1:  Node 4.9, a diagnosis indicates that a code change is required, how should the system convert the diagnosis into a proposed patch?
+Speaker 3: Convert the diagnosis into a proposed patch. Okay, so if I reframe this: after the agent has performed your.
+Speaker 3:  Know, I mean, it has chosen a hypothesis, or, you know, a diagnosis, very quick change is required. How should the system convert the diagnosis into a proposed patch?
+Speaker 3:  Great. So speaking of the knowns, uh, add note is known of the evidence, the telemetry, all of that is known.
+Speaker 3:  And now it is known that a code change is required because a diagnosis indicates that, and the unknowns are the root causes. And it is unknown if this code change will solve the problem or not, and it is unknown that if it is the right change or not.
+Speaker 3:  And if it is unknown if this code is sufficient enough, even if the change is required, if this is sufficient enough or not. Right?
+Speaker 3:  Speaking about, uh, how it should convert the diagnosis into a proposed patch,.
+Speaker 3:  I think it should first, once it has— it has the hypothesis, the certain code change is required, it should analyze what part of the code requires changing and the way it should first analyze the current state of the code and should find bugs or possible fixes which could solve the problem, and then it should be able to test whatever it has changed so it should be able to write proper tests for the part it has intended to change. So.
+Speaker 3:  I think.
+Speaker 3:  Proper analysis proper localization of the part of code which is supposed to be changed—
+Speaker 3:  And, um, proper tests which it can write for the part which is changed and how the tests can be verified and reproduced. I mean, they should be reproducible tests so the engineer can also reproduce once, I mean, when they want to approve.
+Speaker 3:  Right? I think considering all of these, it can propose a patch.
+Speaker 3:  By keeping all of these in mind, so it's 4.10. A patch has been generated, but its correctness is unknown.
+Speaker 3:  How should the platform test it? Okay, 4.
+Speaker 3: 10 reframing is pretty self-explanatory. The known is the same as the previous question, and also now the patch has been generated.
+Speaker 3:  That means.
+Speaker 3:  The code has been changed.
+Speaker 3:  Great. So that is known.
+Speaker 3:  And the unknown is the correctness. This is sometimes a know if it is correct or not.
+Speaker 3:  So the platform can test it by running a sandbox environment around the patch. It can— it has to reproduce the error for the incident in the sandbox environment and test if the errors occurring again or not.
+Speaker 3:  If the error is not occurring, that means the error has been fixed. Right?
+Speaker 3:  The patch works. The patch is correct.
+Speaker 3:  Right? And if the errors are occurring again, or if some other new error is happening, that means the patch is not correct.
+Speaker 3:  It is, you know, still faulty, and that's how the system knows that more work is needed. The platform should test it based upon— you know, the— by reproducing the incident which occurred in production, in the sandbox environment, and then by analyzing the logs of the tests or the output of the tests.
+Speaker 3:  Speaking about 4.11, a patch passes automated tests but could affect production. How should a human review and authorize it?
+Speaker 3:  Okay.
+Speaker 3:  So the reframing is also pretty self-explanatory here.
+Speaker 3:  And, uh, speaking about the knowns, the patch has been done and automated tests are passed, the evidence is gathered, and.
+Speaker 3:  It.
+Speaker 3:  Has gone—
+Speaker 3:  I mean, it has basically need to approve by a human.
+Speaker 3:  So the unknown is whether if this patch affects production or not. That is unknown.
+Speaker 3:  Whether if it will work in work properly in production.
+Speaker 3:  So how should a human review and authorize it? So—
+Speaker 3:  Whenever the agent creates a patch, fixes the code, and since the review to the human, when.
+Speaker 3:  Ever it's sent for review, uh.
+Speaker 3:  The review is basically attached with all the evidence. Right?
+Speaker 3:  From the start of how the agent arrived at this patch.
+Speaker 3:  I think that should be the first review point for the human. They should first review the entire path of this trace, of this patch is correct or not.
+Speaker 3:  Right? From the logs, you know, if the agent has decided to fix a line in the database connection, then the human should be able to trace that from the logs.
+Speaker 3:  Like, you know, the logs suggesting that it's a database error. And then you.
+Speaker 3:  Know, the database server is going down, and all of these things should be traceable. The human should follow from the root of the trace.
+Speaker 3:  And then they should basically cross-verify every single decision and every single— you know, path chosen by the agent.
+Speaker 3:  Right? If, like, if it has chosen to fix the database pool— I mean, connection issue— why exactly, and was that the correct component or not?
+Speaker 3:  And then once they're verified, the path, they can then verify the code as well.
+Speaker 3:  Uh, the automated tests run and the human can, you know, do some manual testing as well based upon their experience.
+Speaker 3:  Right? And also a.
+Speaker 3:  The agent produ— uh, makes tests in the sandbox environment which are reproducible.
+Speaker 3:  So the human can also reproduce those tests. I mean, they can run those tests again and check the value themselves.
+Speaker 3:  If it is working or not.
+Speaker 3:  And then you also— they can do integration testing, whether the, you know, new patch works well with existing code or not.
+Speaker 3:  Right? So they can do some manual testing.
+Speaker 3:  It could be based upon their experiences, or, you know, previous experiences.
+Speaker 3:  So that's how they can authorize it, and then they can approve it.
+Speaker 3:  You know, and then a.
+Speaker 3:  Push it to production and merge the branch or raise a PR.
+Speaker 3:  Whatever the human process is, they can approve it, authorize it.
+Speaker 3:  And, uh, and.
+Speaker 3:  Okay, 4.12.
+Speaker 3:  The patch has been approved; how should the platform execute the authorized operation?
+Speaker 3:  Okay.
+Speaker 3:  The patch has been approved; how should the platform execute the authorized operation?
+Speaker 3:  I mean, once the patch is approved, that means the human will push it to production.
+Speaker 3:  There's nothing that the— nothing the platform will execute anymore.
+Speaker 3:  Okay, cool.
+Speaker 3:  Okay, okay, I got the question.
+Speaker 3:  So once the human approves it.
+Speaker 3:  Uh, the patch has been approved.
+Speaker 3:  The platform executes the authorized operation.
+Speaker 3:  Yeah, I think— once the patch has been approved, then it'll get pushed to production by the human, right?
+Speaker 3:  Then the platform's job is done.
+Speaker 3:  Moving on to 4.13.
+Speaker 3:  The repair has been applied by the service may still be unhealthy; how should the platform verify recovery?
+Speaker 3:  So 4.13, if I reframe it, it basically says that after the repair has been applied, the.
+Speaker 3:  Service could still be unhealthy.
+Speaker 3:  So how will the platform ensure that, you know, it has recovered?
+Speaker 3:  How will it verify the recovery?
+Speaker 3:  So the knowns here, uh, that, you know, the repair has been applied, that is known.
+Speaker 3:  So the fix has been done.
+Speaker 3:  The unknown is about the health of the service.
+Speaker 3:  Right? Like, for example, if it's a database or if it's payment gateway, you know, how will the platform verify that it is back up?
+Speaker 3:  I mean, it works.
+Speaker 3:  So one thing is definitely the entire cycle of the platform.
+Speaker 3:  Once the patch has been applied and has been approved by the engineer, then the platform's job is done. But if the error occurs again, then the entire, uh, the entire lifecycle of the platform gets triggered again.
+Speaker 3:  Like, if the incident occurs again, so I think that's how it works.
+Speaker 3:  Right? So— and that's how it'll verify recovery as well.
+Speaker 3:  If there is no incident occurring, then that means the recovery is done.
+Speaker 3:  Right?
+Speaker 3:  So—
+Speaker 3:  Yeah, because development environments and production environments are different. So there is no way that the platform can verify it before it goes to production.
+Speaker 3:  And after it goes to production, then the, you know, the platform resets again and— I mean, if there's an incident again, then it'll again gather evidence, make hypotheses, and make the fix, and the cycle will go on. So— so that's how recovery is done.
+Speaker 3:  And in the development, the recovery is verified anyways, uh, by the tests which the platform produces in the sandbox environment, the reproducible tests. And once the engineer approves it, that means the recovery is done because now it is approved by the engineer.
+Speaker 3:  Right?
+Speaker 3:  Because the technical coverage is already done by the platform, and once the engineer approves it, you know, that means, you know, the platform's job is done with that incident.
+Speaker 3:  Next is 4.14.
+Speaker 3:  An engineer wants.
+Speaker 3:  To stop an ongoing investigation; how should cancellation work?
+Speaker 3:  Okay, so if I basically reframe—
+Speaker 3:  That— I mean, when the investigation is ongoing, and the engineer.
+Speaker 3:  Wants to stop the investigation, how should the cancellation work?
+Speaker 3:  Cool. So the knowns are— uh, as the question says— ongoing investigation.
+Speaker 3:  So the knowns is that the platform already has all the evidence, and it has, it also— I mean, it is in the process of making the hypothesis.
+Speaker 3:  Like, investigation— investigation and analysis.
+Speaker 3:  So—
+Speaker 3:  The unknown is still— I mean, because it is still under investigation, so the hypothesis are unknown, the possible root causes are unknown.
+Speaker 3:  Um, and.
+Speaker 3:  Now coming to the question, uh.
+Speaker 4: Yeah, so the—
+Speaker 5: The working of the SRE agent, and then yeah, the agent stops—stops all of its processes, and then lets the engineer carry on from there.
+Speaker 5:  And I think any—uh, yeah, I think cancellation should be direct, because, you know, if they want to do it themselves, they should be able to do it themselves without any obstruction.
+Speaker 5:  So yeah, cancellation should be straightforward.
+Speaker 5:  And then 4.15: engineer needs to understand every action taken during an incident, how should the platform export its timeline, yeah. So 4.
+Speaker 5: 15 is a reframe, and it's about the traceability, about the action taken by—actions taken by the platform.
+Speaker 5:  Right, so the platform should basically: 1) expose its timeline, like, after the engineer approves the hypothesis, um.
+Speaker 5:  I think even before approving the hypothesis, the platform should clearly log what it is doing and what part of the logs it is analyzing. And what conclusions it has come to, right.
+Speaker 5:  One would definitely be the timestamps, and along with whatever evidence it is gathering and whatever hypotheses it is forming, the hypothesis should be backed by clear evidence.
+Speaker 5:  From the logs, or the monitoring system, the telemetry.
+Speaker 5:  Right, because the telemetry is obviously labeled and, you know, a versioned and all of that is done. The platform should easily be able to connect the hypothesis with its—with the evidence.
+Speaker 5:  Again, the after—after the engineer approves the priority, then whatever action which the agent is doing, the ASRE agent is doing, it should be able to: 1) is the timeline, another with every action it needs to be—it need—it needs to show the evidence which is supporting that action. Right, why that action was being taken.
+Speaker 5:  Right, it should be showing that.
+Speaker 5:  And after every action is performed, it should also be showing the output, clear output of what the agent did, or after the action was performed. Or if, let's say, the—if the action was discarded, why was it discarded.
+Speaker 5:  And, you know, what evidence the action needed—what evidence the action is supporting. All of these things.
+Speaker 5:  And, um, during.
+Speaker 5:  The sandbox fix as well, every action should have—should be backed by evidence and, uh, proper—
+Speaker 5:  Technical.
+Speaker 5:  Aspects as well, like if one line of the code is being changed, it should be backed by evidence, you know, of why that specific line is being changed.
+Speaker 5:  And, uh, yeah, I think—I think the output after every action should also be exposed to the engineer, because that also helps them trace how the SRE is thinking and moving in directions.
+Speaker 5:  And, uh, yeah, and other would be the tests, what kind of tests are running in the sandbox environment, and how the tests can be reproduced.
+Speaker 5:  Right, so it should be clear to the engineer, the agent should produce clear steps. I mean, clear instructions on how the tests can be reproduced.
+Speaker 5:  So they can verify it themselves.
+Speaker 5:  Uh, so yeah, I think that should be it for 4.15. And these were all the functional requirements.
+Speaker 6: Yeah, starting with 4.16.
+Speaker 6:  With the non-functional requirements.
+Speaker 6:  The incident intake service becomes unavailable occasionally.
+Speaker 6:  What reliability target should it meet?
+Speaker 6:  Okay.
+Speaker 6:  So—
+Speaker 6:  For reframe it, that means whatever the service which is responsible for taking incidents, in our system, that becomes unavailable occasionally. So it is not able to capture incidents occasionally.
+Speaker 6:  So what reliability metric should it meet?
+Speaker 6:  That's the question.
+Speaker 6:  And—
+Speaker 6:  Speaking about the knowns,.
+Speaker 6:  At.
+Speaker 6:  This level,.
+Speaker 6:  We—
+Speaker 6:  Okay, I think this is a non-functional requirement, right? So—
+Speaker 6:  If I have to.
+Speaker 6:  I mean, speaking of the known.
+Speaker 6:  Certainly the entire system is in place.
+Speaker 6:  And, you know, the known is that the incident index service becomes unavailable occasionally. That is known.
+Speaker 6:  And unknown is that, uh, we don't exactly know on which occasion or on which time period it, you know, becomes unavailable.
+Speaker 6:  So— And we also do not know what reliability measures it currently has. I mean, we are supposed to have a reliability target, so.
+Speaker 6:  Yeah.
+Speaker 6:  Speaking about the question, what reliability target should it meet?
+Speaker 6:  I think one major reliability target— and I think this is also— I mean, this is the most important one— it has to, you know, be always available 24/7.
+Speaker 6:  Unless the team decides to, you know, shut it off or disconnect the EISRE.
+Speaker 6:  Because that is the whole purpose of having the EISRE, it is to save the engineers' time.
+Speaker 6:  It is to save the engineers' time and, you know, act quick. And in this cases, if— I mean, if it becomes unavailable occasionally, then that defeats the whole purpose of an EISRE.
+Speaker 6:  Right?
+Speaker 6:  So one reliability target is that it must always be active. And whenever the incident service is down, another, uh, the system should notify the engineer about its health.
+Speaker 6:  Right? That, you know, the incident intake service is down.
+Speaker 6:  So the logging, proper logging, and alerts must be taken out. Because even if it is not able to stay active always, it is at least notifying the team that, you know, it is unavailable.
+Speaker 6:  So that the team or the— I mean, the engineer can, you know, fix it.
+Speaker 6:  Before it comes unannounced. Right?
+Speaker 6:  So we want to announce every single alert.
+Speaker 6:  Right? When it becomes unavailable or, you know, when there's some sort of error with the incident intake service.
+Speaker 6:  So yeah, I think announcing is good. First thing is it has to be active 24/7.
+Speaker 6:  And even if something happens, if it goes unavailable, it has to announce it to the engineers. It has to notify them that, you know, the incident intake service is unavailable.
+Speaker 6:  Right?
+Speaker 6:  And, uh, also when it notifies, uh, it should be able to clearly, uh, you know, show the logs and what went wrong. So the engineers can analyze why it is going unavailable occasionally.
+Speaker 6:  So it should be showing the metrics of the system, of the platform, when it is notifying the engineer.
+Speaker 6:  This is 4.17. A worker crashes halfway through an investigation.
+Speaker 6:  How should the system recover without losing progress?
+Speaker 6:  Okay, so if I reframe it, so investigations are carried by multiple workers in the background. So if, let's say, any one of the workers dies halfway, then how should the system recover the progress?
+Speaker 6:  Is the question.
+Speaker 6:  So the knowns are the logs, the metrics, and the telemetry.
+Speaker 6:  And, uh, it is known that, you know, whenever the investigation is happening, the agent is logging everything.
+Speaker 6:  Like, its entire trace is being logged. From the start to the point of localizing the error.
+Speaker 6:  So whatever investigation is going on, the agent is logging it. Like, the trace of that is there.
+Speaker 6:  This is known.
+Speaker 6:  The unknown is, uh, uh, we.
+Speaker 6:  Don't know. I mean, the question mentions we don't know if all the workers—
+Speaker 6:  I mean, if they'll crash or not. That's unknown.
+Speaker 6:  And, uh,.
+Speaker 6:  And another unknown is—
+Speaker 6:  Hmm.
+Speaker 6:  Hmm.
+Speaker 6:  Yeah, we do not know if that investigation could potentially be successful or not.
+Speaker 6:  Because it crashed halfway through.
+Speaker 6:  And coming to the question, how should the system recover without losing progress?
+Speaker 6:  Cool.
+Speaker 6:  So—
+Speaker 6:  I mean,.
+Speaker 6:  One thing is that.
+Speaker 6:  Whenever a worker is working, as I said, it is logging the entire journey of that worker. What it is doing, which part it is analyzing,.
+Speaker 6:  And, you know, what are the logs it is looking at, all of these things.
+Speaker 6:  Right? So—
+Speaker 6:  Whenever a worker is—
+Speaker 6:  I mean, crashes halfway through, you know, obviously be having retry mechanisms. So what these mechanisms will do, they'll basically deploy new workers to continue the task with the previous worker and since the previous worker has already done half of the investigation and all of the evidence and the trace is there, so this new worker can continue from the part where the previous worker died.
+Speaker 6:  Instead of, you know, starting from the start.
+Speaker 6:  Okay?
+Speaker 6:  So—
+Speaker 6:  Yeah, the new worker can take some time to get the context of the previous worker. Whatever the previous worker has logged.
+Speaker 6:  Or, you know, done.
+Speaker 6:  So the new worker will have the same context. And the new worker should continue from where it is left off.
+Speaker 6:  Right? And also since, uh, all.
+Speaker 6:  Of— all of the progress of every worker is time-stamped and also versioned, uh.
+Speaker 6:  Versioned with the code version, I mean.
+Speaker 6:  So I think the time-stamp should also be a helpful metric for recovery.
+Speaker 6:  You know, you can— the system can calculate when a worker failed. And, you know, when a new worker was started.
+Speaker 6:  Uh, and also, you know, have proper connection between the two. And it can properly measure how much time it took for that investigation.
+Speaker 6:  So I think time-stamps too.
+Speaker 6:  But time-stamps are basically the technical— I mean, those are the technicalities of it. But yeah, the system can, you know, start from whatever the existing worker has done and the new worker can continue from there.
+Speaker 6:  So that way progress is not lost.
+Speaker 6:  You know, uh, is something to do with the memory of how the existing worker writes to memory about its progress.
+Speaker 6:  So the exact kind of memory which it is using all of that is technical, but yeah.
+Speaker 6:  Next is 4.18. PostgreSQL becomes unavailable while several engines are active.
+Speaker 6:  What should happen to the ongoing investigations?
+Speaker 6:  Okay, so the question says PostgreSQL becomes— I mean, when several incidents are ongoing and, you know, maybe several investigations are ongoing, let's say PostgreSQL becomes inactive. So, you know, you cannot write— you cannot write to data and, you know, uh, yeah.
+Speaker 6:  So what should the ongoing investigations do?
+Speaker 6:  So it's cool. In this case, um, what are the knowns?
+Speaker 6:  The knowns are, you know, everything about the incident from the previous questions. The knowns are the same.
+Speaker 6:  The unknowns are basically the root cause of the error and the— the unknown is basically Postgres has become unavailable. So we do not know the cause why it has become unavailable.
+Speaker 6:  Right?
+Speaker 6:  And, um, yeah, coming to the question, what should happen to ongoing investigations?
+Speaker 6:  So the ongoing investigations can continue.
+Speaker 6:  Uh, because during the investigation, uh, I think we can use a cached database. Rather than something like Postgres.
+Speaker 6:  Right?
+Speaker 6:  And the, uh, the cache can write to the main database at, you know, fixed points of time or at, you know, intervals or at every checkpoint.
+Speaker 6:  Right? So the data can be stored temporarily in a cached database.
+Speaker 6:  Right? And as soon as Postgres becomes, uh, available, everything should be returned to Postgres.
+Speaker 6:  Right? And, uh, yeah, that can happen.
+Speaker 6:  Because, uh, we don't want to spend more time in writing to the database because we want to— we want the investigation to continue.
+Speaker 6:  Uh, right? So I think we can use a temporary database in between.
+Speaker 6:  Then write to Postgres whenever it becomes available.
+Speaker 6:  Next is 4.19. Monitoring detection incident, but the platform takes several minutes to acknowledge it.
+Speaker 6:  How should acknowledgement latency be measured and bounded?
+Speaker 6:  Okay, so if I reframe the question,.
+Speaker 6:  Monitoring detects an incident.
+Speaker 6:  But the platform takes several minutes to acknowledge it. So, I mean, the monitoring system filters an incident, but are areas highly— takes several minutes to acknowledge it.
+Speaker 6:  So how can the latency of acknowledgement be measured, and how can it be bounded?
+Speaker 6:  So we know that it is on cross of specific limit.
+Speaker 6:  Okay.
+Speaker 6:  So known is that, you know, the event has occurred.
+Speaker 6:  Okay?
+Speaker 6:  So, I mean, the incident has occurred.
+Speaker 6:  That's known.
+Speaker 6:  And we know that the monitoring system has all the— I mean, it has a telemetry.
+Speaker 6:  I mean, that's how it captured the incident.
+Speaker 6:  And then about the unknown, uh.
+Speaker 6:  We do not know the type of incident it is, and we do not know why the platform is taking several minutes to acknowledge it.
+Speaker 6:  So how should acknowledgement latency be measured and bounded?
+Speaker 6:  Cool. So I think there could be a simple timer of to when the incident arrived and when the acknowledgement, uh, was given by the platform.
+Speaker 6:  Okay? A simple counter.
+Speaker 6:  Of how much time was taken.
+Speaker 6:  Right? And I think, uh, since we also have webhooks, from the monitoring system, which can, you know, alert the SRE platform.
+Speaker 6:  So I think those webhooks will also help to reduce this time.
+Speaker 6:  But yeah, anyways, uh, the timer can be started whenever the monitoring platform, uh, logs an incident, uh, attempt taken from that to the time taken by the SRE to, uh, you know, acknowledge.
+Speaker 6:  That incident.
+Speaker 6:  That is one, uh, acknowledgement latency.
+Speaker 6:  Uh, and that is how it can be measured.
+Speaker 6:  And we have to bound it, um, I mean.
+Speaker 6:  It can be bounded—
+Speaker 6:  By— I think it can be bounded by a number, which could be— which can be decided in the future.
+Speaker 6:  And if it crosses that number, then I think it should notify the engineer.
+Speaker 6:  Because, you know, the SRE is taking too long to respond.
+Speaker 6:  So I think, um, it can be bounded by a number. Like, certain number of— amount of time.
+Speaker 6:  It can be bounded by that.
+Speaker 6:  And, uh, I think that number is unknown for now. It will be decided in the future.
+Speaker 6:  Clear?
+Speaker 7: Check.
+Speaker 7:  Okay, starting with 4.20.
+Speaker 7:  An investigation continues consuming resources indefinitely. What maximum execution duration should be enforced?
+Speaker 7:  So if I reframe it, basically when an investigation is going on and if, let's say, one invest any one of the investigations starts consuming resources, indefinitely.
+Speaker 7:  Uh, then what is execution time that should be enforced for each investigation?
+Speaker 7:  So I think this is, uh, this number, uh, should be related with the human baseline.
+Speaker 8:  Right, since we are building this platform as comparison with, uh, as comparison to the human baseline. I think the investigation time can be taken from there, or how much time a human usually takes for investigation.
+Speaker 8:  It can, it can be taken from there. So that is the known that we are comparing it to the human baseline, and the human baseline is known, and the unknown is the exact number which the human baseline takes.
+Speaker 8:  We are yet to decide the exact figure, but we do have the metric, which is the human baseline.
+Speaker 8:  So I think that should be enforced.
+Speaker 7:  And speaking about 4.21, an incident triggers hundreds of model calls on unexpectedly increases the cloud bill. What expenditure limit should be enforced?
+Speaker 8:  Right, uh, so if I have to reframe 4.21, it's basically asking, uh, how much of, you know, expenditure limit should be enforced.
+Speaker 7:  Per incident, or, you know, per an investigation.
+Speaker 8:  And I think, uh, this also has a known baseline, which is how generally organizations know how much generally organizations are allowed to spend on such investigations, you know, even when an engineer is working on it. How much is an engineer allowed to, you know, spend and how many model calls is an engineer allowed to make?
+Speaker 8:  You know, the token limit, etc. So I think, uh, that will be the baseline, which is the human-engineer baseline.
+Speaker 8:  Uh, the unknown is the exact figure of the expenditure limit, because it depends from organization to organization. And I think that figure should be something which should be customizable by the organization.
+Speaker 8:  When they are adopting this AISRE, right, and, uh, even in the earlier question, 4.20, I think it will be a customizable factor of how much time each incident should be, of each investigation should be given. Right, so, and anything related to the expenditure and the time limit for each investigation should be customizable, because, uh, the base, the human baseline differs from organization to organization, and also the expenditure which they have set for the incidents and investigations also differs.
+Speaker 8:  So I think that should be customizable factor, but we can take a global average of how much humans usually spend and, you know, how much token limit they get in organizations.
+Speaker 7:  And, uh, speaking about 4.22, several incidents are simultaneously. How should the system manage concurrent investigations?
+Speaker 8:  Right, so, uh, several incidents arrive simultaneously. How should the system manage concurrent investigations?
+Speaker 8:  So, uh, speaking about, I mean, this is about the concurrence of the system. Let's say if more than one service fails, whether more than one instance, you know, different parts of the application, then how does the system handle these incidents concurrently?
+Speaker 8:  Like, I mean, in parallel. Right, so the knowns are basically that, um, you know, there is a concurrency limit which you have set for our system, which is 2, which could be modifiable in the, which is modifiable in the future.
+Speaker 8:  So for now, it is set to 2. Uh, uh, and, uh, how should the system manage concurrent investigations?
+Speaker 8:  So I think how it can manage concurrent investigations is, uh, one thing is, uh, I think the ability or, you know, uh, the con, I mean, the ability to work in parallel and to have different contexts at once. Right, you know, per in, per incident.
+Speaker 8:  Right, so the agent should be able to, uh, you know, uh, isolate each and every investigation from each other. Right, and also if you speak about concurrency, number one is the agent ranks the incidents based on the priorities and whatever it has you know analyzed.
+Speaker 8:  And then after it has ranked and since that concurrency number is 2 for now, it'll pick the top two incidents and then investigate them concurrently. Right, so each one will have their own memory, it will have their own context, each one will be having their own logs, metrics, and telemetry.
+Speaker 8:  All of that thing. So I think that's how concurrent investigation should be managed.
+Speaker 8:  Each one should be having access to its own kinds of resources.
+Speaker 8:  Right, and in place, in cases where there are shared resources or when, you know, both the investigations need to handle, uh, I mean, needs to communicate with similar kind of resources, I think, uh, there we can use mechanisms like, you know, queues and all of those things.
+Speaker 7:  And, uh, 4.23, application logs contain customer information and credentials. How should the platform protect sensitive information?
+Speaker 8:  Right, so reframing it is, uh, yeah, an application logs, uh, whenever, you know, the monitoring system gives us logs, there could be, there could be sensitive information. Related to the customer, they could even, you know, contain the request body, and stuff like that of the customer, or, you know, they could contain something related to the database or some external API.
+Speaker 8:  So how should the platform protect such information?
+Speaker 7:  So one known thing is that, you know, there could be personal information or sensitive information even to the organization. It could contain, you know, sensitive info related to the organization.
+Speaker 8:  And the unknown is basically what kind of information could the logs contain? We don't exactly know.
+Speaker 8:  Right, so in order to protect the sensitive information, I think what we can do is, I mean, what the platform should do, firstly, it has to, uh, uh, while it is analyzing the logs and, you know, when it decides to pick some part of the log. Firstly, it, the agent should not store personally identified information, and sensitive information, like token IDs, passwords, or email address, and all of those, all of the things like that.
+Speaker 8:  I mean, those are the examples I can think of right now. So whenever it reads such information, the agent should not store that information.
+Speaker 8:  Right, it should not store it in the cache, it should not, it should not store it in the permanent data, it should not store it anywhere, and when the agent decides to use a part of log which contains some sensitive information, and let's say some part of it must be stored, then it must ensure that whatever part is being stored, it doesn't contain any sensitive information and that it is masked. Masked or removed.
+Speaker 8:  Right, uh, that is one. So whatever is being stored in the database, there is no sensitive information being stored in the database.
+Speaker 8:  So the agent reads it and completely ignores sensitive information.
+Speaker 7:  And 4.24, the database is corrupted and the team needs to restore operations. What recovery guarantees should be established?
+Speaker 8:  Mm, hmm, I need some clarity on 4.24 because I don't exactly know how SREs work.
+Speaker 7:  And, uh, speaking about 4.25, a complete platform failure occurs how long can the organization tolerate the platform remaining unavailable?
+Speaker 8:  Right, so reframing 4.25, uh, when the AI SRE, you know, is completely unavailable or is some failure occurs, how long can the organization wait for it? Or, you know, how long can the organization tolerate?
+Speaker 7:  So see, the known is that every um.
+Speaker 7:  Incident must be solved in some specific time according to the severity of the incident. Right, so if the platform failure occurs, it depends on the organization.
+Speaker 7:  Right, uh, they obviously will not depend completely upon the platform. They will have their on-call engineers work on the incident, like they usually do, and the platform repair will go on in the background.
+Speaker 7:  So it's not like they, they'll wait for the platform forever. Right, they can wait for a couple of minutes, right, but in this case it's a complete failure occurs.
+Speaker 7:  So how long can the organization tolerate?
+Speaker 8:  So this again depends, uh, but I think usually when, in cases of complete failure, uh, the notification should be sent to the team, that the platform is not functioning, and so that they can take control everything by themselves manually and they wouldn't have to depend on the platform or wait for the platform.
+Speaker 7:  Right, they can continue their manual operations as they would without the platform.
+Speaker 8:  Uh, 4.26, engineers cannot determine why investigations are slow, why, which performance metrics should the platform expose.
+Speaker 7:  So, um, the performance metrics, uh, I think, uh, reframing 4.26. So, you know, when the investigations are being taken time, taking time, by the SRE, the engineers, you know, would want to know why the time is, why, you know, it's taking so much time.
+Speaker 7:  So what kind of metrics should the platform expose that the engineers can have a trackable approach? You know, to this, to these delays.
+Speaker 8:  Uh, speaking about the knowns, I think all the matrices are known, the logs, the telemetry, and the health of every service, and the memory consumption of the, you know, entire application and the services and, uh, the trace of the request, and also resource allocation, from the CPO of, you know, how much resource consumption is done by each service, and, uh, basically a graph where, you know, they can see a spike in resource consumption or, you know, CPO consumption by the services, you can say.
+Speaker 7:  So I think, um, hmm, so yeah, all of that is known and the unknown, um, is why the investigations are slow. The engineers do not know the cause for it.
+Speaker 8:  Right, so the.
+Speaker 8:  Hmm.
+Speaker 8:  So which performance measures I one thing is, uh.
+Speaker 8:  Um, Um, I think the number one performance measure would be the timeline.
+Speaker 7:  The platform should expose when the particular investigation started.
+Speaker 8:  Okay, so one is the timeline, and then it should also expose the current stage, and its current action, which it is doing.
+Speaker 7:  Like suppose if it is inspecting the CPU.
+Speaker 7:  Resources, CPU consumption, then it should show that, you know, CPU consumption is being inspected.
+Speaker 8:  So if I basically put that together, it should basically expose whatever action it is currently doing.
+Speaker 7:  Right, and the time taken for each action as well.
+Speaker 8:  Right, suppose the investigation, investigation start and end time, and also during the investigation, whatever actions and analysis or whatever the agent is doing, each one should be should have a timeline of the start and end, and the current stage, which each action is in.
+Speaker 7:  So that is a timing aspect of it, so the engineers can look at, you know, exactly how much time is being taken and why, and also if they get to know about the action, they can also directly, you know, investigate the, uh, like the cause of delay.
+Speaker 8:  So yeah, the entire timeline thing is, uh, one measurement, which the platform must expose, and, uh, Also I think the.
+Speaker 8:  Tool.
+Speaker 8:  Calls, whatever the agent is doing, that also must be exposed.
+Speaker 7:  So the timeline applies to, applies to everything, okay.
+Speaker 8:  So the tool calling, and how the agent is communicating with the memory, uh, all of these things must be exposed, right, like if it has to, you know, talk to the database, retrieve information from the database, that should also be shown.
+Speaker 7:  So the engineer can, you know, identify which part is taking a lot of time, uh, and as I said, the current output.
+Speaker 7:  Of that stage, like for example, if the platform is waiting for an external API, it should output that, you know, so and so, waiting for the external API, the request has been sent, response is yet to arrive, so detailed logging should be done.
+Speaker 8:  Of every stage, okay.
+Speaker 7:  And then traceability is obviously there as discussed from the previous layers, you know, whatever, that, you know, whatever the agent is doing, everything should be backed by evidence.
+Speaker 8:  Yeah, I think I can think of these measurements right now.
+Speaker 7:  4.27, an external dependency becomes degraded, but it is not completely unavailable.
+Speaker 8:  How should the platform respond?
+Speaker 7:  Okay, so if I reframe it, basically saying that there is some external dependency, which is degraded, I mean, whose version is degraded, but it is still available. So in that case, how should the platform respond?
+Speaker 8:  Okay, so the known is that the dependency exists, and it is available, and the unknown is the effect of the degradation, right?
+Speaker 7:  We don't know if the degradation will affect the agent or not yet.
+Speaker 8:  Right, and we also don't know.
+Speaker 8:  What kind of, um.
+Speaker 8:  Functionalities the agent is not able to access because of the degradation.
+Speaker 7:  So I think, uh, this is also how this should be approached.
+Speaker 8:  The agent should be able to first analyze if all the functionality which the dependency has to serve is the degraded version, serving that or not.
+Speaker 7:  Right, so that is the first thing which the platform has to analyze.
+Speaker 8:  Like is the dependency able to serve its purpose or all the functions working or all the library, I mean, methods working?
+Speaker 7:  And if all of those are working, I think the agent can still, you know, work with the dependency.
+Speaker 8:  Instead of reporting it, right?
+Speaker 7:  Um, it can still work with the dependency, but I think, uh, yeah, and if, uh, this fails, I mean, if any one of the functionality fails, due to the degradation, that, you know, the dependency's functionality is not being served, I think that's when the.
+Speaker 7:  Uh, agent can, you know, report it to the engineer.
+Speaker 8:  That, you know, so and so dependency is not available, I mean, it's not working because it got degraded.
+Speaker 7:  And, you know, the functionality is not available anymore.
+Speaker 8:  So and.
+Speaker 8:  I think the agent can look up similar dependencies, in that case, and then try to work with similar dependencies.
+Speaker 7:  You should install dependencies and, you know, make that functionality work, you know, if there is a latest dependency.
+Speaker 8:  You should try that, but.
+Speaker 8:  You know, if it is not able to find related dependencies, I think then it can pause and notify the engineer that, you know, so and so dependency is degraded and so and so functionality is not available, and the agent was not able to find similar dependencies or libraries.
+Speaker 7:  Yeah, so it can pause and, uh, notify.
+Speaker 8:  And, um, coming to the qualifying requirements, speaking about 4.28.
+Speaker 8:  Yeah, speaking about 4.28, I think, uh, an.
+Speaker 8:  Engineer submits a value explain the rationale and.
+Speaker 8:  Quantifying requirements.
+Speaker 7:  Okay, number one is I need a clarity on what p95 is, and.
+Speaker 7:  Okay, so 4.28, an engineer submits an incident and expects an immediate response.
+Speaker 8:  What should the API intake p95 latency target be?
+Speaker 7:  Um, okay, so the.
+Speaker 7:  I think submits an incident.
+Speaker 7:  And expects an immediate response.
+Speaker 8:  So the.
+Speaker 8:  By response, if we if we are talking about.
+Speaker 8:  The agent acknowledging the engineer, that, you know, the investigation is starting or has started or will start.
+Speaker 7:  Um, Then I think the response time could be about.
+Speaker 7:  Three to five seconds.
+Speaker 8:  Because the agent has to, you know, process the logs, it has to, uh, look at the monitoring system, and.
+Speaker 8:  Ensure that the incident is still there.
+Speaker 7:  Right, no, but I think if the engineer has submitted an incident, that means the incident is there.
+Speaker 8:  Okay, so the.
+Speaker 8:  If the incident is there, then I think, yeah, the acknowledgement can be done very fast.
+Speaker 7:  It could be, you know, in like about a second.
+Speaker 8:  This is an unmeasured value, and I'm marking this as provisional.
+Speaker 7:  So it could be around one second.
+Speaker 8:  I'm saying one second because see.
+Speaker 8:  The engineer submits an incident, the agent can, you know, definitely take up that incident incident and start looking up the whatever telemetry it has to, you know, verify.
+Speaker 7:  The, the, you know, effect of that incident, so the agent can start right away.
+Speaker 8:  By right away, I mean about a second, because I mean there's a response time of the agent, right?
+Speaker 7:  It can be tweaked in the future, the response time can be optimized, but for now, this is an unmeasured value, it's I'm proposing, which is about one second.
+Speaker 8:  Provisional, 4.
+Speaker 8:  29, the incident is accepted, but it's processing even takes too long to become available to workers.
+Speaker 7:  What should the event publication p95 target be?
+Speaker 8:  Cool, so the.
+Speaker 8:  Hmm, the.
+Speaker 8:  Incident is accepted, but it's processing even takes too long.
+Speaker 7:  To become available.
+Speaker 8:  Okay, I think, um, after the investigation, the.
+Speaker 8:  Yeah, so I mean the processing event, I'm assuming the processing event means the investigation.
+Speaker 7:  Right, the analysis part when the agent analyzes.
+Speaker 8:  Everything, like the logs and stuff.
+Speaker 7:  Okay, okay.
+Speaker 7:  So the investigation takes too long to become available, I think that's what the question is saying.
+Speaker 8:  So then what should the event publication of p95 target be?
+Speaker 7:  Cool, so I think.
+Speaker 7:  Uh, after the incident is submitted by the engineer, the investigation should start.
+Speaker 8:  Uh, it depends upon the time taken for the monitoring system to provide the logs.
+Speaker 7:  And the telemetry and stuff like that, so the.
+Speaker 7:  Yeah, so if.
+Speaker 7:  We want to fetch information from the monitoring logs, it should be about 200 milliseconds, that is the average lookups.
+Speaker 8:  And if the agent has to aggregate information, it has to be around 500 milliseconds, and under one second for heavier search or reporting queries.
+Speaker 7:  Okay, so the.
+Speaker 7:  I think this should also be under one second, as I'm looking at the average data on the internet.
+Speaker 8:  It should be one second, under one second, even for aggregation or, you know, heavier reporting, uh, queries or search queries.
+Speaker 7:  And, uh, and.
+Speaker 7:  But.
+Speaker 7:  Yeah, so the monitoring system itself could take some time to log the data, right, after the incident is submitted.
+Speaker 8:  Because it needs to log some credible information about the incident, which our agent can take action upon.
+Speaker 7:  And, uh, if I look at the data, I mean the average standards, often under 10 seconds, um, is what the, you know.
+Speaker 7:  Logs and, you know, certain cloud resource activity logs take 30 seconds to 20 minutes.
+Speaker 8:  Right, so this number is unmeasured, it depends upon how much time the monitoring systems take to log all the events, and then after the monitoring system has logged all the required events and, you know, actionable data, then the time taken for our agent to query that data and start the investigation is about one second.
+Speaker 7:  Right, so it's the time taken by the monitoring system, plus under one second time taken by our agent, right, so this is an, this is what the average, which I've gotten from the internet.
+Speaker 8:  So the.
+Speaker 8:  Yeah, it is unmeasured and marked provisional as of now, but yeah, those are the two metrics.
+Speaker 7:  And, uh, 4.30, a model provider occasionally takes several minutes to return a response, what maximum model call duration should be allowed?
+Speaker 8:  Yeah, so 4.30, I think, um.
+Speaker 8:  The average duration typically is from 1 to 5 seconds, which is again from the benchmarks, and from the average which I've taken.
+Speaker 7:  Uh, so 5 seconds is like the peak, uh, but, um, the.
+Speaker 7:  But, you know, uh, it depends on the task as well, if it's a coding task or if it's a simple task, because, you know, reasoning, thinking models take a lot of time, even, you know, more than one minute, more than two minutes.
+Speaker 8:  Right, so I think it depends on task.
+Speaker 7:  On the type of task, but I think, um, the.
+Speaker 7:  One minute should be a good figure, which this is also unmeasured, uh, I'm speaking from the data which I've pulled from the internet, and also it depends upon the task, which is unknown as of now, we don't know the kind of task, the model call is being sent out for.
+Speaker 8:  So yeah, around one minute, this is also unmeasured value, and it is going to be provisional, but, um, yeah, 4.31, a model returns malformed output several times for the same incident, how many model attempts should the platform permit?
+Speaker 7:  Model returns malformed output several times for the same incident, how many model attempts should the platform permit?
+Speaker 8:  Right, so 4.31, I think the number of model attempts the platform should permit, uh, should be two times, uh, because, um, This is also an unmeasured value, I think two times is good, because also considering the time taken for response, two times, this is a good number, because, uh, a retry thing should be there, you know, maybe if in the first try it did not have enough context or something like that, because, you know, after the first try, after we get malformed output, our agent is going to, you know, try to, um, look at the evidence again, structure it properly, and prompt the model again, but even if it is a malformed output, then I think it should stop, uh, so I think, uh, it should be two model attempts, two model calls in case of malformed output, this is also an unmeasured value, and marking it as provisional.
+Speaker 7:  And 4.32, an approval request remains unanswered for several days, how should an approval remain valid?
+Speaker 8:  Okay, so when.
+Speaker 8:  Ever, uh, the approval request in our case is at two layers, which is at the first layer when the human approves the priority of the incident, and then the second layer is, you know, after the sandbox fix is successful, then the agent sends it for human approval, uh.
+Speaker 8:  So yeah, these are the two layers, so an approval remains unanswered for several days is what they're saying, so one thing is definitely the time, the time when the approval was sent out, right, uh, and, um, I think according to the priority of the incident as well, which the engineer themselves approve, right, so every incident based on every priority has some time period in which it has to be solved, right, so I think that much time the approval should remain valid for that much amount of time.
+Speaker 7:  Like, no, if it's a P0 errors, take X amount of time, and if it was a P0 incident which was sent for approval, I think we should take that.
+Speaker 7:  Much time, which is an unmeasured value, we do not know how much time engineers take to approve such incidents, but yeah, the approval should remain valid for, uh, so X amount of time, depending upon the incident priority, right, because, uh, you know, uh, every incident has a priority for a reason, and if it is not solved under that priority, then it could have some other impact, right, so the approval is, if the approval is valid beyond that time limit, then the impact could have been spread to other areas as well, so the agent has to reinvestigate again, you know, so I think the approval should only be valid for the amount of time that incident is given usually in organizations, according to the type of incident.
+Speaker 8:  And 4.33, an investigation generates excessive input and output tokens, how should cumulative token limits be established?
+Speaker 7:  Okay, okay.
+Speaker 7:  Hmm, okay, so this question is basically saying, during an investigation, you know, there are several model calls, and what should be the token limit, for the input and output tokens, because obviously, uh, a lot of tokens will, will be exchanged during an investigation, so I think, uh, this number should be depending upon the size of the logs, and the size of all the telemetry, uh, which an engineer looks at on the, in the, I mean, on the average, right, the number of logs they scroll through or the kind of telemetry information they read or go through, I think the input tokens should be around that, because, you know, uh, I think.
+Speaker 7:  It should be a bit more than that, because the agent has, you know, properly find that part in order to find that part also, uh, I mean, there will be querying operations, so I think.
+Speaker 7:  Hmm, it has to go through all of the logs in order to find the error, uh, log.
+Speaker 8:  So yeah, the number should be dependent upon the size of the logs and telemetry, and the output tokens should be depended upon um.
+Speaker 8:  Should be dependent upon the actionable information, I mean, what kind of actionable information is needed to solve that hypothesis, I mean, which the investigation outputs, so, you know, after the investigation, there is, there are a bunch of hypotheses which the agent spits out, right, uh, and also maybe the investigation could be done by, you know, multiple workers, right, so the output of one investigation should be, in the actionable format, which the other worker could, you know, get some important value out of.
+Speaker 7:  So I think the output tokens, uh, should also be limited to, uh, the, um, You know, number, um, Of usually.
+Speaker 7:  How the output of investigations are when engineers do it, so so.
+Speaker 7:  I think, uh, that's that, um, Yeah, I think the output tokens should be actionable, because that is the purpose of an investigation, so the output tokens are definitely be lower than the input token limit, but yeah, this is an unmeasured value, and marking it as provisional, and also I'm not sure about this value yet, because I'll have to analyze, you know, the data of, I mean, how the logs are and how the output token must be, uh, even under real life scenarios, so I just know the unmeasured value, but yeah, I've provided the rationale.
+Speaker 7:  Um, Yeah, next is 3.4, 4.34, I mean, sorry, the system receives more instance than its workers can handle, what maximum concurrent investigation count should be enforced, so.
+Speaker 7:  Okay, look, uh, the maximum concurrent investigation counts as we've already discussed in previous layer, it is 2, okay, so 2 concurrent incidents at once are this is an unmeasured value and marking it as provisional, I think 2 should be a good number to deal with, with the starting version of our application, or system, you can say, and, uh, Yeah, I think.
+Speaker 7:  Speaking about incidents, who and investigations, when I say incident, I mean the actual incident which fails in production, I mean, which causes the failure in production, and when I say investigation, investigation is something which happens inside of the incident in order to analyze what happened, in the incident, so if I want to speak about the concurrency limit of incidents, that is 2, and in an incident, if I want to speak about the concurrency limit of the investigations, then I think, uh, the concurrent investigations could be 2 to 3 again, right, because even when an engineer fixes a problem I don't think they do any task concurrently, right, they do it layer by layer, and also I think that's how these things are handled, concurrency, I mean, investigation, investigating multiple things, concurrently will not give us a proper output, right, it has to be done step by step, component by component, but I think, yeah, we can support two concurrent investigations, as well, because, you know, if, because there's a whole point of A, the SRE, it is 2, speed up the process, so it can concurrently, the investigate two different services or two different components and stuff like that, so yeah, I think two concurrent incidents as well as two concurrent investigations in each incident, yeah, and this is also an unmeasured value, both of these are unmeasured value and both of these are marked provisional.

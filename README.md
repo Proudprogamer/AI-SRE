@@ -11,8 +11,8 @@ This repository follows the **Building an AI SRE** engineering worksheet: 13 lay
 | 1 | Problem Discovery — What problem are we actually solving? | [Artifact 1: Product Requirements Document](layer-01-problem-discovery/Artifact_1_Product_Requirements_Document.md) | — | Draft complete (team) |
 | 2 | Scope and Constraints — What are we allowed to build? | [Artifact 2: Scope and Constraints Document](layer-02-scope-and-constraints/Artifact_2_Scope_and_Constraints_Document.md) | A1 | Draft complete (solo) |
 | 3 | SRE Fundamentals — How does an incident actually happen? | [Artifact 3: Incident and Evidence Catalog](layer-03-sre-fundamentals/Artifact_3_Incident_and_Evidence_Catalog.md) | A1, A2 | Draft complete (solo) |
-| 4 | Functional and Non-Functional Requirements | Artifact 4: Requirements Specification | A1, A2, A3 | Next |
-| 5 | Threat Modeling — What can go wrong? | Artifact 5: Threat Model | A3, A4 | Not started |
+| 4 | Functional and Non-Functional Requirements | [Artifact 4: Requirements Specification](layer-04-requirements/Artifact_4_Requirements_Specification.md) | A1, A2, A3 | Draft complete (solo) |
+| 5 | Threat Modeling — What can go wrong? | Artifact 5: Threat Model | A3, A4 | Next |
 | 6 | System Architecture — What components do we need? | Artifact 6: System Architecture Document | A4, A5 | Not started |
 | 7 | Data, APIs and Events | Artifact 7: Data and Interface Specification | A4, A6 | Not started |
 | 8 | Distributed Workflows and State Machines | Artifact 8: Workflow Specification | A6, A7 | Not started |
@@ -48,6 +48,10 @@ layer-02-scope-and-constraints/
 layer-03-sre-fundamentals/
   Artifact_3_Incident_and_Evidence_Catalog.md   the Layer 3 artifact
   Layer3_Worksheet_Filled.md                    method record, conversation log, assumption register, decision log
+  discussions/                                  solo answers and review responses
+layer-04-requirements/
+  Artifact_4_Requirements_Specification.md      the Layer 4 artifact
+  Layer4_Worksheet_Filled.md                    method record, conversation log, assumption register, decision log
   discussions/                                  solo answers and review responses
 GLOSSARY.md                                     shared language used by every artifact
 ```

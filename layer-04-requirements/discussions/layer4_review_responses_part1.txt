@@ -1,0 +1,46 @@
+Now, speaking about the points where you disagree:
+- Question 4.13: Approval doesn't mean recovery. I agree with you on 4.13 that once the fixed version is gone for deployment, the platform will check the errors, the previous version, and the fixed version. If the errors stay at an earlier rate for a set period, then it marks it as not recovered. If they don't, then it reopens the incident and hands the engineer the UC6 choice. What does UC6 mean? Use case, got it.
+- 4.12: Platform does still act after approval. Doesn't merge or deploy, but it should:
+- Check that approval is still valid and applies to exactly the command that was tested.
+- Record the approval and who gave it in the incident record.
+- Notify what the fix branch is ready for the engineer to merge.
+- Throw away the sandbox.
+- Start watching for recovery.
+- Don't open a decision.
+- Make the platform open a pull request from the fix branch.
+It isn't merging, but I refer to "doesn't grant it." Decide explicitly. It can open a pull request from the fix branch for the approval.
+- I agree with points 5, 4, 3, and 2 as well, and also 1.
+- I agree with you on 4.12, and the platform opens a PR from the fix branch. It won't merge, but it'll open the PR and send it to the engineer for approval.
+- 4.18: A cache isn't a safe place for investigation state.
+- Let's read PostgreSQL as the worksheet example.
+- I agree that a cache isn't the safe place, and it is not the source of truth as well.
+- Investigations pause at the checkpoint, and no step runs until the database. No step with a side effect runs.
+- I agree with you on 4.18.
+- 4.27: The external dependency is a service the platform calls, not a code library. The question is about the platform's own dependencies.
+- The model for the monitoring system, messaging app, and degraded means slow or partly failing.
+- Searching for and solving an alternative would be risky, and the platform shouldn't change its own dependencies by itself.
+- Timeouts, a few retries, a backup circuit breaker, carrying on with what still works, and reporting the degradation honestly, post plus notification step. Can't mitigate it. It also depends on the response time against the threshold.
+- I agree with 4.27, but we could also say, agree with all the points you said. If it's the platform's own dependency, then maybe it could try to fix that dependency as well, right? The incident is related to that dependency as well, so it could try fixing that. Also agree with all of these points which you mentioned.
+- Access 4.7.
+- Comparing hypotheses matters, even though all of them get tested. Testing in a sandbox costs time and money, spent both conducting research. The order you test them therefore directly affects the time.
+- My first answer can be tested, and ways to compare them: evidence, quality, exact change, course, angle, and timing are all strong conditions that can rule out both results, covering or explaining all the symptoms. A deciding check was one cheap observation where two hypotheses predict different results, such as whether there is also a known number of them before.
+- I agree with you on 4.7 as well.
+- 4.1: I agree with you. On 4.1, missed unknown: manual submission by the engineer. About the missed knowns, what you mentioned was the queue, for instance, beyond the investigation limit, looking at past incidents. I want to add these knowns and unknowns and the missing steps:
+- Acknowledge
+- Instant queue
+- Reproduce
+- Test for regressions
+- Rework the fix on engineers' feedback
+- Verify recovery after the release
+- I agree with 4.1.
+- 4.3: This is about the fields needed to create an investigation, not everything. Mandatory fields: organization of test server environment collected after telemetry board config. If a field is missing, ask the engineer. Never guess. Accuracy 4.3.
+- 4.4: An assumption doesn't remove unknowns. What to rely on despite them? Unknowns: how long they keep data, delay. I agree with these unknowns in 4.4.
+- Create resource usage adapter.
+- Time matches the time window from before last deployment until now.
+- Record every piece of evidence of the source.
+- Query time: the standing, every claim must point to a source.
+- Accept partial results and mark the missing sources.
+I agree with 4.4.
+- 4.6: Missed nouns. Past incident records are starting from the deployment difference. I agree with the missed nouns. Rule to add: it is pretty obvious. If it doesn't have evidence, then it won't be creating a hypothesis, right, in 4.6, because every hypothesis needs to be backed by evidence. When it doesn't have evidence, it will not create that hypothesis. Hypothesis, so it is already in line with our existing artifacts.
+- 4.8: Good. Give every hypothesis status. I think 4.8: I agree with the point you said. We have to add giving status to every hypothesis and the evidence which would settle it. Never just fix to an inconclusive diagnosis. 4.8 rule: I agree. There's no use of fixing something if it's not going to converge.
+- 4.9: Write the failing test first and confirm it fails before writing the fix. Keep the change small and within the action scope. Commit only to the fix branch. Link every change to a hypothesis. Missed known: the patch may be a config change, not code. Missed constraint: only Java and Python are supported. 4.9: agree.

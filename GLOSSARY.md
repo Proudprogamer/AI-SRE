@@ -1,6 +1,6 @@
 # AI SRE
 
-The shared language for the AI SRE platform: the people, the things they act on, and the states an incident moves through. Terms come from decisions recorded in Layers 1 to 3.
+The shared language for the AI SRE platform: the people, the things they act on, and the states an incident moves through. Terms come from decisions recorded in Layers 1 to 4.
 
 ## People and organizations
 
@@ -58,17 +58,25 @@ _Avoid_: patch branch, working copy
 An environment built around an **Organization's** existing codebase, not a copy of it, that recreates what is needed to reproduce a failure and test a **Fix**. It is thrown away once the **Fix** is approved.
 _Avoid_: disposable environment, test environment, safe copy
 
+**Acknowledged**:
+The point at which an **Incident** is recorded by the platform and the **On-call engineer** is told it was received. It comes before the **Incident** is confirmed in production (Layer 4, D22).
+_Avoid_: confirmed, started
+
+**Hypothesis test**:
+A test of one hypothesis in a **Sandbox**. At most two run in parallel for one **Incident** (Layer 4, D26).
+_Avoid_: investigation (an investigation covers a whole **Incident**)
+
 **Recovered**:
 The state in which the defect behind an **Incident** is gone: the services are back up and no longer report errors.
 _Avoid_: resolved, restored
 
 **Paused**:
-The state of an **Incident** while it waits for a human or for the model. A **Paused** **Incident** does not change the architecture.
+The state of an **Incident** while it waits for a human, for the model, or for capacity, after a higher-**Priority** **Incident** moved ahead of it (Layer 4, D20). A **Paused** **Incident** resumes from where it stopped. A **Paused** **Incident** does not change the architecture.
 _Avoid_: stopped, failed
 
-**Escalation**:
-Handing an **Incident** to the **On-call engineer** for a decision because the platform cannot go further: every hypothesis was contradicted, evidence ran out, the **Investigation limit** was reached, or **Fix** attempts loop without progress. It carries what was checked, what was ruled out and what is missing. Being **Paused** is not an escalation (Layer 3, D14).
-_Avoid_: notification (a notification tells; an escalation hands over a decision)
+**Cancelled**:
+The final state of an **Incident** whose investigation the **On-call engineer** stopped in order to take it over. It cannot be resumed; starting again creates a new investigation linked to it (Layer 4, D19).
+_Avoid_: paused, aborted
 
 **Architecture break**:
 A condition under which the platform's flow can no longer produce a trustworthy **Fix**, such as missing **Raw signals** or a failure that cannot be reproduced in a **Sandbox**.

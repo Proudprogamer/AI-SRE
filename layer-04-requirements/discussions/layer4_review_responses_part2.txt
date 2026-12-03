@@ -1,0 +1,41 @@
+Speaking about 4.10, the error no longer occurs to nothing unless the test reproduced before the patch. I agree with 4.10. 4.11, let's add that.
+The engineer's options are approve, reject, or request changes. I don't think the request needs to show a short summary of what else could change. All of that is overengineering the system, so that's not required.
+4.14, I think once the investigation is stopped, the fixed branch can be kept, and a cancelled incident can be resumed. Yes, cancelled is a different state from paused. Cancelled is when the engineer wants to do it themselves. Then they cancel the entire process of the SRE and do it themselves. Pause is when the agent waits for something. It could be an external service, or it could wait for approval from the human in the two layers.
+Two points: that is a pause state. Cancelled and paused are different states. I think cancelled should be deleted later on, and I think the engineers should be shown a prompt: whether they want to delete the fix branch or they want to keep it. Based upon their decision, the branch will be kept or deleted.
+No, I don't think a cancelled incident should be resumed. I'm reiterating: no, I don't think the cancelled incident should be resumed, because then that would be the same as paused. Cancellation means no resuming. The agent should prompt the engineer that once cancelled, it cannot be resumed. If they want to resume, they have to start from the start of the lifecycle, that is, from the logs, evidence gathering, and investigation, all of that. Once cancelled, that particular cycle cannot be resumed.
+- 4.15: agree. 4.15, including human decisions and timeline, can never be edited. Agree 4.15.
+- 4.17: I agree.
+- 4.19: acknowledge is basically once the incident has arrived, the system acknowledges it. I mean, it starts the investigation. It has access to the environment and stuff, and then it verifies that the incident has actually occurred. That is the acknowledgement.
+- Let's have a provisional bond. Let's have P95 ≤ 30 seconds, as you said.
+- 4.20: missed unknown. I agree with that. Technical limits are needed. Technical limits are real, but the memory caps and stuff cannot be decided right now. It will be decided in the future, depending upon the kind of work which the agent is doing, because we are not in the implementation stage yet. I don't think I can give you a number for 4.20 right now. Technical limits do apply. Let's agree on that, but the number is not yet decided. It's an unmeasured value.
+- 4.21: configurable per organization is right and a consistent baseline against per-model calls. The clear one is the cost of engineer time and the platform's cost per engineer time. I agree with 4.21, but model calls are also a measure. Every engineer is given some amount of tokens which they can use with AI, so that is also a measure, including the human time as well. Both of those things.
+- Per-incident budget, monthly cap, warning, and at the cap, pause and ask the same way. I agree with those points.
+- 4.21, 4.22: capacity shift from one organization to another. I agree.
+- Can a top-priority incident jump ahead of two lower ones already running? I think for 4.22, if two lower-priority incidents are already running and a higher-priority incident comes up, then, because of our checkpointing mechanism, we can maybe stop one of the investigations of the lower-priority incident at a checkpoint. We can let it continue until it reaches a checkpoint, and after it reaches a checkpoint, we can shift the investigation to the highest-priority incident. We can do that, but I think that also depends on the engineer. Once the platform sends the priority list for approval, whatever incident was paused at a checkpoint could be up next. It could be in the queue after that high-priority incident, not at the end of the queue, but right after the high-priority incident.
+For 4.22, shared resources could be:
+- the model providers' lead
+- rate limit
+- CPU resource utilization
+- memory utilization
+- network bandwidth utilization
+- the workers' utilization (the job workers)
+I think those are the ones I can name now.
+For 4.23, masking before storing is right. Mask before sending it to the model too. I agree with 4.23. We should also be able to compare marked fingerprints of the values that agreed, and for credentials in the context of commentary, we can run that test for 4.23. I agree.
+For 4.26, the question is about the platform's own performance, not the organization's CPU and memory measures. If you put your intelligence to it, the platform's performance depends upon the organization's memory and CPU compute, right? Don't be a fucking fool. I agree with 4.06, but don't be an idiot when you're disagreeing with me, because the platform depends upon the organization's capacity because they are customizable, right? By the organization's CPU, I don't mean the organization's CPU. I mean the platform's CPU and memory.
+For 4.28, 4.3, your final answer: I agree. We have one retry, so that means a total of two tries, then pause and notify.
+For 4.31, separate two kinds of failure:
+- Malformed output: meaning the original corpus, one retry. Tell the model what was wrong if both fail.
+- Step fails in this case: it doesn't pause because of provider error.
+- Provider error: separate retry budget with backoff, about three attempts. If there is a provider error, then it can pause. It doesn't need to escalate, but if there's malformed output, then after two tries it can escalate.
+For 4.3, typing, validity, to priority is good. After order requires time to resolve by priority, missed. Approval should also be invalidated by events:
+- Noting time
+- New deployment to same servers
+- The main branch moving, so the fixed branch is stale
+- New evidence
+- Misnouns
+- Nighttime approvals take
+Manager is the fallback. Another request should enter manager, then go to the manager.
+I agree with you on 4.32 that new deployments and main branch moving, or new evidence, could also invalidate approvals, so add those points as well. Notes are correct too.
+For 4.33, derive the token limit from cost, not from human reads. Token cap is equal to budget plus price per token, split into budgets per stage. Filter and summarize evidence. Calibration measures actual use on the reference scenario and sets the cap at about 1.5x the 90th percentile. Provisional.
+All of these, I will decide in the future layers. When we run the reference scenario, that's when we set it. What do you mean by calibration in 4.33 and 4.34?
+I agree. We need a global worker cap too, but we can record this idea of parallel hypothesis tests. About 4.34, what you said, I missed: why would I have a global worker cap? When every organization is getting their own set of queues, then why would I need a global worker cap? Every organization is getting their own set of queues, database, and stuff, so why would I need a global worker cap?
