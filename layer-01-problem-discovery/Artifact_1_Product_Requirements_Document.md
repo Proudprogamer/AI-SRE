@@ -46,7 +46,7 @@ The author of the failing code is **not** assumed to own its repair.
 
 1. **Notified.** The engineer receives an incident with impact, affected components, a proposed priority and two or three hypotheses with their evidence.
 2. **Verifies priority.** They approve or change the priority, because priority depends on what the organization values. This is also where they decide whether the alert is noise; the first version has no separate noise filter. *[human checkpoint 1]*
-3. **Waits while the platform works.** It fixes the hypotheses in an isolated copy and tests each fix against the original failure and for regressions.
+3. **Waits while the platform works.** It fixes the hypotheses in a **Sandbox** built around the codebase (not a copy; see Artifact 2, 2.3) and tests each fix against the original failure and for regressions.
 4. **Reviews.** They see one record that traces evidence → root cause → change → test results, with links to every source. They may ask for changes in conversation; the platform reworks and retests.
 5. **Approves.** They approve the change before it is merged. *[human checkpoint 2]*
 6. **Deploys.** The engineer, or another human, deploys the change.
@@ -66,7 +66,7 @@ The incident record is updated at every step and stays as the history of the inc
 | --- | --- | --- |
 | UC1 | Alert arrives: gather evidence, pinpoint the error, estimate impact, propose a priority | Starts with a direction instead of a blank page |
 | UC2 | Investigate using past incidents as context, or the code and recent changes when nothing similar exists | Hypotheses backed by evidence, for repeat and new incidents alike |
-| UC3 | Build and test a fix in an isolated copy, against the original failure and for regressions | A fix that has already been shown to work before review |
+| UC3 | Build and test a fix in a **Sandbox** built around the codebase, against the original failure and for regressions | A fix that has already been shown to work before review |
 | UC4 | Present the fix and iterate on the engineer's feedback, within the incident's scope | No manual code editing; changes stay within the incident |
 | UC5 | Evidence is insufficient: stop fixing, share hypotheses and the missing data, hand over | No blind fixes and no wasted review time |
 | UC6 | Errors continue after release: tell an external failure from our own; hand the next decision to the engineer | A clear choice instead of a repeated wrong claim |
@@ -85,7 +85,7 @@ The platform's actions fall into three groups.
 - impact and dependency analysis
 - hypotheses
 - proposing a priority
-- fixing and testing in an isolated copy
+- fixing and testing in a **Sandbox** built around the codebase
 - keeping the incident record
 
 **Only with a human decision:**
@@ -160,7 +160,7 @@ The full register, with validation conditions, is in `Layer1_Worksheet_Filled.md
 - **A1, A2, A9** were treated as known by the team but are not yet evidenced. For A1 the team's position is that logs are always available in practice. Q1.13 covers only the edge case that question poses, where telemetry is incomplete.
 - **A3** was rejected.
 - **A4–A8 and A10** hold, or were refined, with conditions attached.
-- **Owners are not yet named.**
+- **Owner:** Siddharth PG owns every assumption (named 2026-12-05).
 
 ## Resolved items (decided 2026-11-21)
 
@@ -177,7 +177,7 @@ The full register, with validation conditions, is in `Layer1_Worksheet_Filled.md
 
 - [x] Every required section is present and complete.
 - [x] Every section lists the questions it answers, and every question in the layer is answered by at least one section.
-- [ ] Every assumption is marked provisional, with a named owner and a validation condition. *(Conditions are written; owners are missing.)*
+- [x] Every assumption is marked provisional, with a named owner and a validation condition. *(Owner: Siddharth PG, named 2026-12-05.)*
 - [ ] Every disagreement between Claude and ChatGPT that affected a decision is recorded with the team's resolution. *(The ChatGPT comparison has not been run.)*
 - [x] The artifact is consistent with every artifact it is built from. *(No earlier artifacts. Consistent with the reference scenario; the rollback decision is recorded in 1.5.)*
 - [ ] The artifact was produced with the team's coding agent and saved in the team repository. *(It is saved in the SRE_Agent folder; that folder is not yet a repository.)*

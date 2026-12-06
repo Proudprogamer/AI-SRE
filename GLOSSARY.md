@@ -54,6 +54,10 @@ _Avoid_: patch, repair, solution
 A separate branch in an **Organization's** codebase, created by the platform, that holds one unapproved **Fix**. It is not merged until the **On-call engineer** approves, and engineers, not the platform, merge it.
 _Avoid_: patch branch, working copy
 
+**Engineer dashboard**:
+The web interface where the **On-call engineer** sees **Incidents**, verifies **Priority**, reviews a **Fix** and approves or rejects it. In the first version it also carries notifications (Artifact 2, D29).
+_Avoid_: stakeholder dashboard, UI, frontend (when this interface is meant)
+
 **Sandbox**:
 An environment built around an **Organization's** existing codebase, not a copy of it, that recreates what is needed to reproduce a failure and test a **Fix**. It is thrown away once the **Fix** is approved.
 _Avoid_: disposable environment, test environment, safe copy
@@ -69,6 +73,18 @@ _Avoid_: investigation (an investigation covers a whole **Incident**)
 **Recovered**:
 The state in which the defect behind an **Incident** is gone: the services are back up and no longer report errors.
 _Avoid_: resolved, restored
+
+**Fix approved**:
+The state of an **Incident** after the **On-call engineer** approves its **Fix**. The platform's work on the **Fix** ends; the engineer merges and deploys it.
+_Avoid_: resolved, merged, deployed
+
+**Fix rejected**:
+The state of an **Incident** after the **On-call engineer** rejects its **Fix**. The platform stops and the engineer takes over. A rejection does not send the **Incident** back to the hypotheses, because the platform already worked through them before proposing the **Fix**.
+_Avoid_: failed, cancelled
+
+**Mark recovered**:
+The **On-call engineer's** action in the **Engineer dashboard** that records an **Incident** as **Recovered**, after a **Fix approved** or a **Fix rejected**. In the first version the platform records the time and does not verify recovery itself; automated verification (Artifact 4, FR-14) comes later.
+_Avoid_: close, resolve
 
 **Paused**:
 The state of an **Incident** while it waits for a human, for the model, or for capacity, after a higher-**Priority** **Incident** moved ahead of it (Layer 4, D20). A **Paused** **Incident** resumes from where it stopped. A **Paused** **Incident** does not change the architecture.

@@ -4,7 +4,7 @@
 **Built from:** None (first layer)
 **Deliverable:** Artifact 1 — Product Requirements Document (`Artifact_1_Product_Requirements_Document.md`)
 **Sources:** Discussion 1 (catch-up notes, about 1.5 h) and Discussion 2 (tensions and assumptions, transcript `layer1_transcript.txt`)
-**Status:** Draft. All assumptions are provisional. Owners are still to be named (see the gaps list at the end).
+**Status:** Draft. All assumptions are provisional. Siddharth PG owns every assumption and open unknown (named 2026-12-05).
 
 Team: ____________ Room: ____________ Date: 2026-11-19
 Members: Siddharth Pg, ____________, ____________
@@ -238,11 +238,11 @@ Each question follows the worksheet method: Frame → Knowns → Unknowns → As
 | --- | --- | --- | --- | --- | --- |
 | Q1.1–Q1.22 (first pass) | Team discussion | Catch-up notes | First answers to all 22 questions, plus an added item 10 | Spread across T1–T11 | All |
 | Analysis of the first pass | C | (add link) | Identified 11 tensions and 10 unstated assumptions | — | All |
-| T1, T3, T5, T6 → Q1.9, Q1.16, Q1.17, Q1.22, Q1.11 | Team | `layer1_transcript.txt` | Platform processes the alert first; MVP includes fixing; two human checkpoints; on-call engineer approves | Night-time approval delay (owner: ___) | 1.2, 1.3, 1.5 |
-| T2, T7 → Q1.12, Q1.17, Q1.20 | Team | `layer1_transcript.txt` | "Recovered" means the defect is gone; rollback is outside the platform; two-stage verification | How long to wait for an external service; what fact proves recovery in production (owner: ___) | 1.4, 1.6 |
+| T1, T3, T5, T6 → Q1.9, Q1.16, Q1.17, Q1.22, Q1.11 | Team | `layer1_transcript.txt` | Platform processes the alert first; MVP includes fixing; two human checkpoints; on-call engineer approves | Night-time approval delay (owner: Siddharth PG) | 1.2, 1.3, 1.5 |
+| T2, T7 → Q1.12, Q1.17, Q1.20 | Team | `layer1_transcript.txt` | "Recovered" means the defect is gone; rollback is outside the platform; two-stage verification | How long to wait for an external service; what fact proves recovery in production (owner: Siddharth PG) | 1.4, 1.6 |
 | T4 → Q1.19 | Team | `layer1_transcript.txt` | Never-list agreed; works conversationally within the incident's scope | — | 1.5, 1.7 |
-| T8, T9, T10, T11 → Q1.18, Q1.1, Q1.13, Q1.15 | Team | `layer1_transcript.txt` | Time and accuracy are the measures; history is context only; incomplete evidence stops fixing only; trust comes from traceability | Does autonomy change over time? (owner: ___) | 1.1, 1.4, 1.6 |
-| A1–A10 | Team | `layer1_transcript.txt` | Register in Part 4 | Owners not yet named | 1.2, 1.6 |
+| T8, T9, T10, T11 → Q1.18, Q1.1, Q1.13, Q1.15 | Team | `layer1_transcript.txt` | Time and accuracy are the measures; history is context only; incomplete evidence stops fixing only; trust comes from traceability | Does autonomy change over time? (owner: Siddharth PG) | 1.1, 1.4, 1.6 |
+| A1–A10 | Team | `layer1_transcript.txt` | Register in Part 4 | Owner: Siddharth PG | 1.2, 1.6 |
 | Conflicts and open points from the first draft | Team + C | This chat (2026-11-21) | Rollback is out of scope; logs are always available; no fixed wait for external services; recovery = services up and no errors; no growing autonomy; noise decided by the human at priority | — | 1.3, 1.5, 1.6, 1.7 |
 | (all) | G | **not yet run** | — | — | — |
 
@@ -263,21 +263,21 @@ The team did settle several internal disagreements during Discussion 2:
 
 | ID | Assumption | Team position | Validation condition | Owner |
 | --- | --- | --- | --- | --- |
-| A1 | Logs, metrics and history exist and are reachable | Treated as known: logs are always available in practice. At least 6 months of history, plus live logs and metrics, will be requested from the organization | Holds if the organization provides at least 6 months of history and live access. Q1.13 covers only that question's edge case | ___ |
-| A2 | Past incidents are documented well enough to learn from | Treated as known; the organization's own records are considered trustworthy | Holds if past incident records include what fixed each incident | ___ |
-| A3 | Code history points to the right person | Rejected: writing code and owning its repair are different | Not needed while the on-call engineer handles incidents | ___ |
-| A4 | One accountable owner exists per service | Holds: the on-call engineer, a named engineer, or a manager by default | Holds if each service maps to an on-call rota or a named fallback | ___ |
-| A5 | The failure can be reproduced outside production | Holds, using an isolated copy of the same code | Holds if the reference failure can be triggered in the isolated copy | ___ |
-| A6 | The main pain is investigating and gathering scattered information | Holds | Holds if measured incident time shows that investigation is the largest share | ___ |
-| A7 | Noise can be told apart from real incidents reliably | Not needed for the first version: there is no noise filter. The on-call engineer decides noise when verifying priority | Holds if every alert reaches the on-call engineer's priority check | ___ |
-| A8 | A human is available to approve when needed | Holds: on-call engineers respond within minutes during working hours and in 2–3 hours on average at night, depending on company policy | Measured response time of the on-call engineer | ___ |
-| A9 | A baseline for human-only resolution can be measured | Treated as known: time-to-resolve is recorded, by priority | Holds if records of past resolution times are obtained | ___ |
-| A10 | Only engineers use the platform | Refined: the on-call engineer is the user; team leads, managers and support have read-only access | Holds if the readers confirm that read access is enough | ___ |
+| A1 | Logs, metrics and history exist and are reachable | Treated as known: logs are always available in practice. At least 6 months of history, plus live logs and metrics, will be requested from the organization | Holds if the organization provides at least 6 months of history and live access. Q1.13 covers only that question's edge case | Siddharth PG |
+| A2 | Past incidents are documented well enough to learn from | Treated as known; the organization's own records are considered trustworthy | Holds if past incident records include what fixed each incident | Siddharth PG |
+| A3 | Code history points to the right person | Rejected: writing code and owning its repair are different | Not needed while the on-call engineer handles incidents | Siddharth PG |
+| A4 | One accountable owner exists per service | Holds: the on-call engineer, a named engineer, or a manager by default | Holds if each service maps to an on-call rota or a named fallback | Siddharth PG |
+| A5 | The failure can be reproduced outside production | Holds, using an isolated copy of the same code | Holds if the reference failure can be triggered in the isolated copy | Siddharth PG |
+| A6 | The main pain is investigating and gathering scattered information | Holds | Holds if measured incident time shows that investigation is the largest share | Siddharth PG |
+| A7 | Noise can be told apart from real incidents reliably | Not needed for the first version: there is no noise filter. The on-call engineer decides noise when verifying priority | Holds if every alert reaches the on-call engineer's priority check | Siddharth PG |
+| A8 | A human is available to approve when needed | Holds: on-call engineers respond within minutes during working hours and in 2–3 hours on average at night, depending on company policy | Measured response time of the on-call engineer | Siddharth PG |
+| A9 | A baseline for human-only resolution can be measured | Treated as known: time-to-resolve is recorded, by priority | Holds if records of past resolution times are obtained | Siddharth PG |
+| A10 | Only engineers use the platform | Refined: the on-call engineer is the user; team leads, managers and support have read-only access | Holds if the readers confirm that read access is enough | Siddharth PG |
 
 ## Remaining gaps before Layer 1 can be closed
 
-- [ ] Name an owner for every open unknown and for every assumption in Part 4.
-- [ ] Run Claude and ChatGPT separately on Layer 1 and record where they disagree (Part 3).
+- [x] Name an owner for every open unknown and for every assumption in Part 4. *(Siddharth PG, 2026-12-05.)*
+- [ ] Run Claude and ChatGPT separately on Layer 1 and record where they disagree (Part 3). *(Waived by the owner on 2026-12-05, as in Layers 2–4.)*
 - [ ] Add conversation links to Part 2.
 - [x] Settle the conflict with the reference scenario (Artifact 1, section 1.5).
 - [x] Settle the conflict between A1 and Q1.13.

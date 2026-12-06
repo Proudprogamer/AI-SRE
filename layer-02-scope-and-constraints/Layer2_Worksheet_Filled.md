@@ -83,6 +83,7 @@ Every question is recorded with these fields: Frame, Knowns, Unknowns, Assumptio
 - **Decision (G6, R5):** Yes, plus notifications through the **Organization's** messaging app.
   - Notification must work without the model.
   - A dashboard can be added on top later.
+  - **Changed 2026-12-06 (D29):** the first version adds a basic **Engineer dashboard** for the **On-call engineer**, with notifications inside it; messaging-app notifications come later.
 
 **Q2.9 Container orchestration now?**
 - **Frame:** What operational problem would it solve, and is that problem present in this system?
@@ -210,6 +211,7 @@ Every question is recorded with these fields: Frame, Knowns, Unknowns, Assumptio
 | P6 | Failures can be reproduced in a **Sandbox** | Observed per **Incident** type |
 | P7 | **Organizations** will grant the access listed in Q2.5 | Confirmed with each **Organization** at onboarding |
 | P8 | **Organizations** use widely used cloud providers | Observed across actual **Organizations** |
+| P5a | In the first version, the **On-call engineer** keeps the **Engineer dashboard** open and watches it (added 2026-12-06, D29) | Observed time from a checkpoint appearing to the engineer acting |
 
 ## Part 5 — Decision log
 
@@ -228,3 +230,5 @@ Every question is recorded with these fields: Frame, Knowns, Unknowns, Assumptio
 | D10 | Two concurrent **Incidents** per **Organization** | Provisional | Starting point | Observed load |
 | D11 | **Investigation limit** equals the **Human baseline**; clock pauses for humans; the engineer may extend | Engineering | Layer 1 success measure | Time to resolve versus baseline |
 | D12 | Model spending per **Incident** | Unresolved | — | Set in a later layer |
+| D31 | (2026-12-06) "No synthetic fixtures" covers **Incidents**, not model responses. Offline tests may use a fake model; **Real incidents** always use the real model | Engineering | Model failures (QR-03, QR-04) cannot be produced on demand; live calls vary and use up the plan's limits | Offline suite covers QR-03 and QR-04; Incidents A–C run live on the test application |
+| D29 | (2026-12-06, replaces part of D6) First version adds a basic **Engineer dashboard**; notifications appear in it; messaging-app notifications come later and extend it | Engineering | A raw HTTP API or command line is hard to read for **Priority** and approval decisions; a dashboard can show the commit and evidence clearly | Engineers complete both checkpoints from the dashboard on the reference scenario |

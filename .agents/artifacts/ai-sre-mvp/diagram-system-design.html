@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI SRE MVP — System design flowchart</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; background: #fafafa; color: #222; }
+  h1 { font-size: 20px; }
+  p { max-width: 900px; line-height: 1.5; }
+  .mermaid { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body>
+<h1>AI SRE MVP — System design flowchart</h1>
+<p>Solid arrows are the main flow. Dotted arrows show which component a stage uses, or where it appears. Diamonds are the two human checkpoints; rounded boxes are end states. Source: <code>04-tdd-ai-sre-mvp.md</code>, decisions 1–12.</p>
+<pre class="mermaid">
+flowchart TB
+  subgraph CLIENT["Stand-in client - deployed by hand, not part of the AI SRE"]
+    GH[("GitHub repo: Flask test app")]
+    RENDER["Render free web service: Flask test app"]
+    GH -->|"builder pushes or merges, Render deploys"| RENDER
+  end
+
+  ENG(["On-call engineer"])
+
+  subgraph PLATFORM["AI SRE - runs locally"]
+    DASH["React Engineer dashboard: incidents, evidence, notifications"]
+    API["Python API: validate, record, queue"]
+    DB[("PostgreSQL: incidents, jobs, checkpoints, timeline")]
+    subgraph WORKER["Python worker - claims a job, checkpoints after every stage"]
+      EV["Gather evidence: read-only adapters, mask, store"]
+      HYP["Hypotheses + proposed Priority: model, no tools"]
+      CP1{"Checkpoint 1: engineer verifies Priority"}
+      LOOP["Hypothesis loop, up to 2 in parallel: failing test, Fix, 3 gates, max 3 attempts each"]
+      INC["Inconclusive: escalate, no Fix branch"]
+      CP2{"Checkpoint 2: approve, reject, request changes"}
+    end
+    MODEL["call_model: Claude Agent SDK on Pro plan; token cap, timeouts, retries, schema check"]
+    SANDBOX["Docker Sandbox per Hypothesis test: git worktree, no network, CPU and memory caps"]
+  end
+
+  ENG -->|"sees errors, raises Incident"| DASH
+  DASH -->|"HTTP"| API
+  API -->|"record + enqueue"| DB
+  DB -->|"worker claims job"| EV
+  EV -->|"read logs, deploys, metrics"| RENDER
+  EV -->|"read diff"| GH
+  EV --> HYP
+  HYP --> CP1
+  CP1 -->|"noise or not fixable"| STOP1(["Stopped"])
+  CP1 -->|"accepted or changed"| LOOP
+  LOOP -->|"no hypothesis confirmed"| INC
+  LOOP -->|"Fix passes all 3 gates"| CP2
+  CP2 -->|"request changes"| LOOP
+  CP2 -->|"approve"| APP(["Fix approved, Sandbox thrown away"])
+  CP2 -->|"reject"| REJ(["Fix rejected, engineer takes over"])
+  APP -->|"engineer merges and deploys, then clicks"| REC(["Mark recovered: Recovered"])
+  REJ -->|"engineer fixes by hand, then clicks"| REC
+  HYP -.-> MODEL
+  LOOP -.-> MODEL
+  LOOP -->|"run tests"| SANDBOX
+  LOOP -->|"write Fix branch only"| GH
+  CP1 -.->|"shown in"| DASH
+  CP2 -.->|"shown in"| DASH
+  INC -.->|"shown in"| DASH
+</pre>
+<script>mermaid.initialize({ startOnLoad: true });</script>
+</body>
+</html>

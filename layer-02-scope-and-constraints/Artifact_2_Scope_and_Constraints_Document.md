@@ -44,7 +44,7 @@ Terms in **bold** are defined in `GLOSSARY.md`.
 | Deployment history | Read | The **Organization's** cloud infrastructure and monitoring systems |
 | Source repositories | Read | The **Organization's** repositories |
 | Code, dependency, database-schema and other repository files | Write, including deleting lines and files | A **Fix branch** in the **Organization's** codebase only; never the main line |
-| Notifying the **On-call engineer**, requesting approval, and conversation | Send and receive | The **Organization's** messaging app |
+| Notifying the **On-call engineer**, requesting approval, and conversation | Send and receive | The **Engineer dashboard** in the first version; the **Organization's** messaging app later (D29) |
 
 ## 2.2 Supported application types
 
@@ -52,9 +52,16 @@ Terms in **bold** are defined in `GLOSSARY.md`.
 
 **Incidents.** The platform works only on **Real incidents**, meaning failures that occurred in a production environment. That includes production deployments the builder runs for testing. Sanitised or synthetic fixtures are not used. *(Q2.7, R3)*
 
+**What "no synthetic fixtures" covers (clarified 2026-12-06, D31).** The rule applies to **Incidents**: every **Incident** the platform is tested on is a **Real incident**. It does not apply to model responses. Offline tests of the platform's own behavior may use a fake model with scripted responses, or responses recorded from earlier runs on **Real incidents**. Whenever the platform works on a **Real incident**, it uses the real model.
+
 ## 2.3 Deployment boundaries
 
-**Interfaces.** The first version runs as a command line and an HTTP API. It also sends notifications through the **Organization's** messaging app. A richer dashboard can be built on top later. Notification must work even when the model is unavailable. *(Q2.8, G6, R5)*
+**Interfaces.** The first version runs as an HTTP API, a command line, and a basic **Engineer dashboard**: a web interface for the **On-call engineer**. *(Q2.8, G6, R5; changed 2026-12-06, D29)*
+
+- The **Engineer dashboard** is where the engineer sees **Incidents** and their evidence, verifies the **Priority**, reviews the **Fix** and its commit, and approves or rejects it. A raw HTTP API or command line is hard to read for these decisions.
+- In the first version, notifications appear in the **Engineer dashboard**, and the engineer is assumed to be watching it (P5a). Notification must still work when the model is unavailable.
+- Notifications through the **Organization's** messaging app come later. When added, they extend the **Engineer dashboard** and do not replace it.
+- The **Engineer dashboard** starts basic and gains functionality as later layers are built. A dashboard for stakeholders is separate and remains a non-goal (2.6).
 
 **Shape of the platform.** The first version is a single application. It is not split into independent services, and container orchestration is not used. *(Q2.9, Q2.10)*
 
@@ -108,7 +115,8 @@ All assumptions are provisional, owned by Siddharth PG.
 | P2 | Raw logs for an **Incident** are still within the monitoring system's retention period when the platform reads them | Evidence is missing for that **Incident** | Retention period confirmed with each **Organization** |
 | P3 | The model provider is available | Pauses the **Incident**; see the behaviour below | Provider availability observed in use |
 | P4 | An **On-call engineer** is reachable for both checkpoints | Pauses the **Incident** | **On-call engineer** response times observed in use |
-| P5 | The **Organization's** messaging app is available for notification | The **On-call engineer** is not reached | Confirmed with each **Organization** at onboarding |
+| P5 | The **Organization's** messaging app is available for notification *(applies once messaging-app notifications are added; D29)* | The **On-call engineer** is not reached | Confirmed with each **Organization** at onboarding |
+| P5a | In the first version, the **On-call engineer** keeps the **Engineer dashboard** open and watches it for new **Incidents** and checkpoints | The **On-call engineer** is not reached; the **Incident** waits | Observed time from a checkpoint appearing to the engineer acting on it |
 | P6 | The failure can be reproduced in a **Sandbox** | Breaks the architecture: no **Fix** can be proven | Observed per **Incident** type |
 
 **When the model provider is unavailable** *(Q2.19, G11)*:
@@ -137,7 +145,8 @@ All assumptions are provisional, owned by Siddharth PG.
 - Running the platform's own GPUs, in the first version.
 - Keeping **Organization** data away from external model providers, in the first version (accepted risk).
 - Languages other than Java, C and Python, in the first version.
-- A rich stakeholder dashboard, in the first version.
+- A stakeholder dashboard, in the first version. *(The **Engineer dashboard** is in the first version; D29.)*
+- Notifications through the **Organization's** messaging app, in the first version (D29).
 - Sanitised or synthetic incident fixtures.
 
 ## 2.7 Unresolved dependencies

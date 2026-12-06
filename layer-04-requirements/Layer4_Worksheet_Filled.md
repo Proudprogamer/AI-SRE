@@ -431,6 +431,8 @@ ChatGPT was not consulted (the owner's decision, as in Layers 2 and 3). Disagree
 | D26 | Up to 2 parallel **Hypothesis tests** per **Incident** | Provisional | Speed without losing step-by-step reasoning | Time to resolve on the reference scenario |
 | D27 | Malformed output escalates after 2 attempts; provider errors **Pause** after about 3 | Engineering | Malformed output is a step failure, not an outage | QR-04 tests |
 | D28 | Approvals are voided by events as well as time | Engineering | A **Fix** tested on old code is no longer the **Fix** that was approved | QR-05 tests |
+| D32 | (2026-12-06) The MVP checks that the platform works; it does not quantify. Artifact 4's quantified targets (QR-01 to QR-07, NFR latencies) and Artifact 1's success measures (time to resolve against the **Human baseline**, accuracy, correct restraint) still stand, and are measured in the version after the MVP. With no **Human baseline**, the MVP has no **Investigation limit**; the hard ceilings (step timeouts, **Sandbox** caps, 3 **Fix** attempts per hypothesis, token cap) and cancellation (FR-15) still apply | Provisional | No baselines or numbers exist yet; the MVP's aim is to show the platform working end to end | MVP demo passes the per-Incident checklist (Incidents A, B, C) |
+| D30 | (2026-12-06) Until a monitoring system is connected, **Incidents** arrive only by an engineer raising them (FR-02, now MUST). FR-03, NFR-01 and NFR-04 are deferred until alerts exist | Provisional | The MVP has no monitoring system; a Flask test application on Render stands in for a client | FR-03, NFR-01 and NFR-04 tests pass once a monitoring system sends alerts |
 
 ## Part 6 — Unresolved
 

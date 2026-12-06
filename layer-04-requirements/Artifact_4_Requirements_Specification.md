@@ -32,6 +32,12 @@ Terms in **bold** are defined in `GLOSSARY.md`.
 
 ---
 
+## MVP limitation (2026-12-06, D32)
+
+The MVP checks that the platform works end to end; it does not quantify. Every quantified target in this artifact still stands and is measured in the version after the MVP. With no **Human baseline**, the MVP has no **Investigation limit** (NFR-05); its hard technical ceilings and cancellation still apply.
+
+---
+
 ## A. Functional requirements
 
 ### FR-01 Incident lifecycle
@@ -61,8 +67,8 @@ Terms in **bold** are defined in `GLOSSARY.md`.
 
 ### FR-02 Manual submission
 - **Questions:** Q4.1
-- **Description:** An engineer can submit an **Incident** through the command line or HTTP API. It follows FR-01 from the acknowledgement onwards.
-- **Priority:** SHOULD
+- **Description:** An engineer can submit an **Incident** through the **Engineer dashboard**, the command line or the HTTP API. It follows FR-01 from the acknowledgement onwards. Until a monitoring system is connected, this is the only way an **Incident** arrives (D30).
+- **Priority:** MUST *(raised from SHOULD 2026-12-06, D30)*
 - **Measurement:** Lifecycle stages recorded for a submitted **Incident**.
 - **Acceptance criterion:** A submitted **Incident** passes through the same stages as an alerted one.
 - **Validation method:** Submit Incident A by hand and compare its record with FR-01.
@@ -75,7 +81,7 @@ Terms in **bold** are defined in `GLOSSARY.md`.
 - **Measurement:** Investigations started per fingerprint while an **Incident** with that fingerprint is open.
 - **Acceptance criterion:** The same alert sent 10 times gives exactly 1 investigation, and its record shows 10 alerts.
 - **Validation method:** Re-send a real alert from the builder's deployment monitoring 10 times.
-- **Related milestone:** M1
+- **Related milestone:** Deferred until a monitoring system sends alerts (D30, open point O3)
 
 ### FR-04 Mandatory incident fields
 - **Questions:** Q4.3
@@ -241,7 +247,7 @@ Terms in **bold** are defined in `GLOSSARY.md`.
 - **Measurement:** Monthly uptime of intake; alerts lost during downtime; time to the health-check notification.
 - **Acceptance criterion:** Uptime ≥ 99.9%. Intake stopped for 10 min loses zero alerts. The health check notifies within 5 min (unmeasured, provisional).
 - **Validation method:** Stop intake on the builder's deployment while an incident fires; monthly uptime report.
-- **Related milestone:** M2 (uptime is measured over months); the downtime test at M1
+- **Related milestone:** Deferred until a monitoring system sends alerts (D30, open point O3); uptime remains M2
 
 ### NFR-02 Worker crash recovery
 - **Questions:** Q4.17
@@ -278,7 +284,7 @@ Terms in **bold** are defined in `GLOSSARY.md`.
 - **Measurement:** Alert timestamp → Acknowledged; alert timestamp → Confirmed.
 - **Acceptance criterion:** Acknowledged p95 ≤ 30 s (provisional). Confirmed: bound unmeasured until U15 is known.
 - **Validation method:** Timestamps across 20 or more alerts from the builder's deployment.
-- **Related milestone:** M1
+- **Related milestone:** Deferred until a monitoring system sends alerts (D30, open point O3)
 
 ### NFR-05 Maximum execution duration
 - **Questions:** Q4.20

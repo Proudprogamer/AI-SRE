@@ -24,6 +24,31 @@ This repository follows the **Building an AI SRE** engineering worksheet: 13 lay
 
 Layer 1 was worked as a team. From Layer 2 onwards the project continues solo.
 
+## MVP design (built from Layers 1–4)
+
+The MVP design is complete and lives in `.agents/artifacts/ai-sre-mvp/`. It was produced with HumanLayer's RPI skill:
+
+| File | Contents |
+| --- | --- |
+| `01-request-ai-sre-mvp.md` | MVP scope decisions and open points O1–O5 |
+| `02-research-questions-ai-sre-mvp.md` | Research questions |
+| `03-research-ai-sre-mvp.md` | Research findings |
+| `04-tdd-ai-sre-mvp.md` | System design, decisions 1–12 (approved 2026-12-06) |
+| `diagram-system-design.html` | Flowchart of the system design |
+
+The code is built in a separate repository, `ai-sre-mvp`, using Genesis.
+
+Decisions in Layers 1–4 changed or added during the MVP design (2026-12-06):
+
+| ID | Change | Where |
+| --- | --- | --- |
+| D29 | First version adds a basic **Engineer dashboard**, with notifications inside it; messaging-app notifications come later (new assumption P5a) | Artifact 2 (2.3, 2.5, 2.6), Layer 2 worksheet |
+| D30 | Until a monitoring system is connected, the engineer raises **Incidents** (FR-02 now MUST); FR-03, NFR-01 and NFR-04 deferred | Artifact 4, Layer 4 worksheet |
+| D31 | "No synthetic fixtures" covers **Incidents**, not model responses; offline tests may use a fake model | Artifact 2 (2.2), Layer 2 worksheet |
+| D32 | The MVP checks that the platform works and does not quantify; quantified targets stand for the next version; no **Investigation limit** in the MVP | Artifact 4, Layer 4 worksheet |
+| — | Layer 1 assumption owners named (Siddharth PG); "isolated copy" reworded to **Sandbox** | Artifact 1, Layer 1 worksheet |
+| — | New terms: **Engineer dashboard**, **Fix approved**, **Fix rejected**, **Mark recovered** | `GLOSSARY.md` |
+
 ## Reference scenario
 
 Every artifact must stay consistent with this scenario:
@@ -70,5 +95,5 @@ Each later layer gets its own `layer-NN-<name>/` folder with its artifact and wo
 
 These acceptance checks were still open when Layer 1 was closed:
 
-- Owners are not named for the assumptions (A1–A10).
+- ~~Owners are not named for the assumptions (A1–A10).~~ Siddharth PG owns them (2026-12-05).
 - The separate Claude vs ChatGPT comparison has not been run.
