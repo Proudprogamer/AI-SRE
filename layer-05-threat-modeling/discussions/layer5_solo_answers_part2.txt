@@ -1,42 +1,42 @@
-Divyasree Thalapula (You): Speaking about security controls—Five Point One FI reframing—I mean, an authorized person should access the incident dashboard or should the platform establish their identity. Yeah, this is very simple. I just said that we already— the platform already has an authorization layer.
-Divyasree Thalapula (You):  Everybody should be given a login and password which they can, you know, log in with. And I think the email address—they should be logging in with the email address which the organization has given access to.
-Divyasree Thalapula (You):  So, yeah, we will have an authorization layer at the start. I mean, the platform will.
-Divyasree Thalapula (You):  Five Point Two: an authenticator engineer tries to modify services they do not own. How should the platform enforce permissions?
-Divyasree Thalapula (You):  So, uh, this was already answered in previous questions. So, um, when we are, you know, tailoring the SRE to an organization, all of the different kinds of engineers and the different teams and the kind of services they have access to—all of these will be written as rules in the code basis.
-Divyasree Thalapula (You):  I mean, in the code of the agent. So when, you know, someone tries to raise an incident which is out of their scope, the platform first verifies their authority: if they have access to raise incidents of that sort or not.
-Divyasree Thalapula (You):  Right? So, yeah.
-Divyasree Thalapula (You):  Um, I think, right, as soon as the— as soon as they raise the incident, the platform will not be able to identify which service exactly has the error. But after the platform has identified which service has the error, then the platform can verify if they have access to modify that service or not, and then— then the platform can take necessary action.
-Divyasree Thalapula (You):  Uh, next is Five Point Two: three malicious texts appear inside application logs and are included in an AI prompt. How should the system prevent this text from becoming an instruction?
-Divyasree Thalapula (You):  Yeah. So Five Point Two Three: the system can basically, you know, as I already mentioned in previous answers, the instructions will be written in code of the agent that they will be deterministic, and the instructions will be only considered from the code and not from the prompt.
-Divyasree Thalapula (You):  So the final instruction set will be followed from the code, and whatever instructions which are given in the prompt will be ignored. And, you know, it will be kind of like a deterministic check which the agent will go through.
-Divyasree Thalapula (You):  And yeah. And yeah, the prompt instructions cannot become the actual instructions of the, uh, model.
-Divyasree Thalapula (You):  And yeah, even if they have malicious text which tries to manipulate the agent, I think we can have that layer that, you know, the instructions will only come from code. And we can make sure that the agent can take instructions only from code.
-Divyasree Thalapula (You):  I don't exactly know how, but yeah, I am thinking of this approach. And Five Point Two Four: a user attempts to investigate a service outside their authorized scope.
-Divyasree Thalapula (You):  How should the platform restrict target access?
-Divyasree Thalapula (You):  So yeah, basically, a user attempts to investigate a service outside their authorized scope. See, as I said in the Five Point Two Two answer, once the platform identifies the incident and the services which are affected— I mean, potentially— it should check the engineer's authorization level and if they have access to that or not.
-Divyasree Thalapula (You):  And, um, yeah, if they do not have access, then the incident investigation should stop right there, and there should be no further progress in that incident. And AI Two Five Point Two Five: AI-generated code needs to be executed for testing.
-Divyasree Thalapula (You):  How should it be isolated from the host environment? Yeah.
-Divyasree Thalapula (You):  So the sandbox, as it is generated from GitHub, right, it is basically branched, right? So the sandbox environment will not be connected to the main branch.
-Divyasree Thalapula (You):  So the main branch is something which will be hosted. So, and the sandbox environment will not be able to push code or merge code to the main branch.
-Divyasree Thalapula (You):  It will only be able to push code to its fixed branch. So I think that's the isolation, which the major part is the branching and the merging permissions which we are describing for our sandbox environment.
-Divyasree Thalapula (You):  And yeah, that— that's how it can be isolated. And Five Point Two Six: a model accidentally returns a secret in its response.
-Divyasree Thalapula (You):  How should the platform prevent that secret from being exposed or stored insecurely? Yes.
-Divyasree Thalapula (You):  So, let's say if the model accidentally returns a secret in its response, then the first thing we have is we have masking for, you know, secrets and all of these things. And maybe in the future we can use, um, you know, certain external third-party websites in order to do the masking for us.
-Divyasree Thalapula (You):  Right? So you can note this as an open question if you want to use external platforms for masking.
-Divyasree Thalapula (You):  And even in the initial layers, when we have secrets in logs, all of those can also be sent to the external platform for masking. Also, yeah, this is an open question: whether or not to use an external platform for masking of, you know, personally identified information and, you know, other secrets and stuff.
-Divyasree Thalapula (You):  But yeah, if a model accidentally returns, we can have code checks to, you know, prevent some of the secrets. But if any of the secrets are missed via code checks, we can use, you know, certain external platforms to mask these things.
-Divyasree Thalapula (You):  Right? And also storing insecurely.
-Divyasree Thalapula (You):  I mean, whatever code which the agent writes, that will be reviewed by the engineer. So that's where the engineer can check.
-Divyasree Thalapula (You):  Because the final approval will be done by the engineer. So, and also the branch— whatever branch is being sent to GitHub— that will only be merged into that branch after, you know, it is approved by the engineer.
-Divyasree Thalapula (You):  So I think that is also one layer which we have enforced. That, you know, such things are not stored.
-Divyasree Thalapula (You):  And also, um, the thing, yeah, after the engineer verifies the fix, only then it should be pushed and merged into the fixed branch.
-Divyasree Thalapula (You):  So this is a thing. So, yeah.
-Divyasree Thalapula (You):  So after they approve, only then it will be pushed onto the branch and then merged into that branch. So, I mean, only then the PR will be sent to GitHub.
-Divyasree Thalapula (You):  I mean, not the PR, but yeah, the engineer will create the PR for it, not the platform. So, yeah.
-Divyasree Thalapula (You):  Five Point Two Seven: an attacker attempts to modify an approval request after authorization. How should the system verify the integrity of the original approval?
-Divyasree Thalapula (You):  I did not really get this question: after which approval. Give me clarity on Five Point Two Seven.
-Divyasree Thalapula (You):  Five Point Two Eight: an administrator needs to investigate a suspicious production action. How should every consequential operation be recorded?
-Divyasree Thalapula (You):  So, see, production actions are not performed by the agent anyway.
-Divyasree Thalapula (You):  So they can directly do it how the agent— how the engineers do it. They can, you know, verify production logs and all of those things.
-Divyasree Thalapula (You):  So, yeah, production action is not something which the agent handles.
-Divyasree Thalapula (You):  Every production-related action is out of the agent's scope. Five Point Two Eight.
+Siddharth Pg (You): Speaking about security controls—Five Point One FI reframing—I mean, an authorized person should access the incident dashboard or should the platform establish their identity. Yeah, this is very simple. I just said that we already— the platform already has an authorization layer.
+Siddharth Pg (You):  Everybody should be given a login and password which they can, you know, log in with. And I think the email address—they should be logging in with the email address which the organization has given access to.
+Siddharth Pg (You):  So, yeah, we will have an authorization layer at the start. I mean, the platform will.
+Siddharth Pg (You):  Five Point Two: an authenticator engineer tries to modify services they do not own. How should the platform enforce permissions?
+Siddharth Pg (You):  So, uh, this was already answered in previous questions. So, um, when we are, you know, tailoring the SRE to an organization, all of the different kinds of engineers and the different teams and the kind of services they have access to—all of these will be written as rules in the code basis.
+Siddharth Pg (You):  I mean, in the code of the agent. So when, you know, someone tries to raise an incident which is out of their scope, the platform first verifies their authority: if they have access to raise incidents of that sort or not.
+Siddharth Pg (You):  Right? So, yeah.
+Siddharth Pg (You):  Um, I think, right, as soon as the— as soon as they raise the incident, the platform will not be able to identify which service exactly has the error. But after the platform has identified which service has the error, then the platform can verify if they have access to modify that service or not, and then— then the platform can take necessary action.
+Siddharth Pg (You):  Uh, next is Five Point Two: three malicious texts appear inside application logs and are included in an AI prompt. How should the system prevent this text from becoming an instruction?
+Siddharth Pg (You):  Yeah. So Five Point Two Three: the system can basically, you know, as I already mentioned in previous answers, the instructions will be written in code of the agent that they will be deterministic, and the instructions will be only considered from the code and not from the prompt.
+Siddharth Pg (You):  So the final instruction set will be followed from the code, and whatever instructions which are given in the prompt will be ignored. And, you know, it will be kind of like a deterministic check which the agent will go through.
+Siddharth Pg (You):  And yeah. And yeah, the prompt instructions cannot become the actual instructions of the, uh, model.
+Siddharth Pg (You):  And yeah, even if they have malicious text which tries to manipulate the agent, I think we can have that layer that, you know, the instructions will only come from code. And we can make sure that the agent can take instructions only from code.
+Siddharth Pg (You):  I don't exactly know how, but yeah, I am thinking of this approach. And Five Point Two Four: a user attempts to investigate a service outside their authorized scope.
+Siddharth Pg (You):  How should the platform restrict target access?
+Siddharth Pg (You):  So yeah, basically, a user attempts to investigate a service outside their authorized scope. See, as I said in the Five Point Two Two answer, once the platform identifies the incident and the services which are affected— I mean, potentially— it should check the engineer's authorization level and if they have access to that or not.
+Siddharth Pg (You):  And, um, yeah, if they do not have access, then the incident investigation should stop right there, and there should be no further progress in that incident. And AI Two Five Point Two Five: AI-generated code needs to be executed for testing.
+Siddharth Pg (You):  How should it be isolated from the host environment? Yeah.
+Siddharth Pg (You):  So the sandbox, as it is generated from GitHub, right, it is basically branched, right? So the sandbox environment will not be connected to the main branch.
+Siddharth Pg (You):  So the main branch is something which will be hosted. So, and the sandbox environment will not be able to push code or merge code to the main branch.
+Siddharth Pg (You):  It will only be able to push code to its fixed branch. So I think that's the isolation, which the major part is the branching and the merging permissions which we are describing for our sandbox environment.
+Siddharth Pg (You):  And yeah, that— that's how it can be isolated. And Five Point Two Six: a model accidentally returns a secret in its response.
+Siddharth Pg (You):  How should the platform prevent that secret from being exposed or stored insecurely? Yes.
+Siddharth Pg (You):  So, let's say if the model accidentally returns a secret in its response, then the first thing we have is we have masking for, you know, secrets and all of these things. And maybe in the future we can use, um, you know, certain external third-party websites in order to do the masking for us.
+Siddharth Pg (You):  Right? So you can note this as an open question if you want to use external platforms for masking.
+Siddharth Pg (You):  And even in the initial layers, when we have secrets in logs, all of those can also be sent to the external platform for masking. Also, yeah, this is an open question: whether or not to use an external platform for masking of, you know, personally identified information and, you know, other secrets and stuff.
+Siddharth Pg (You):  But yeah, if a model accidentally returns, we can have code checks to, you know, prevent some of the secrets. But if any of the secrets are missed via code checks, we can use, you know, certain external platforms to mask these things.
+Siddharth Pg (You):  Right? And also storing insecurely.
+Siddharth Pg (You):  I mean, whatever code which the agent writes, that will be reviewed by the engineer. So that's where the engineer can check.
+Siddharth Pg (You):  Because the final approval will be done by the engineer. So, and also the branch— whatever branch is being sent to GitHub— that will only be merged into that branch after, you know, it is approved by the engineer.
+Siddharth Pg (You):  So I think that is also one layer which we have enforced. That, you know, such things are not stored.
+Siddharth Pg (You):  And also, um, the thing, yeah, after the engineer verifies the fix, only then it should be pushed and merged into the fixed branch.
+Siddharth Pg (You):  So this is a thing. So, yeah.
+Siddharth Pg (You):  So after they approve, only then it will be pushed onto the branch and then merged into that branch. So, I mean, only then the PR will be sent to GitHub.
+Siddharth Pg (You):  I mean, not the PR, but yeah, the engineer will create the PR for it, not the platform. So, yeah.
+Siddharth Pg (You):  Five Point Two Seven: an attacker attempts to modify an approval request after authorization. How should the system verify the integrity of the original approval?
+Siddharth Pg (You):  I did not really get this question: after which approval. Give me clarity on Five Point Two Seven.
+Siddharth Pg (You):  Five Point Two Eight: an administrator needs to investigate a suspicious production action. How should every consequential operation be recorded?
+Siddharth Pg (You):  So, see, production actions are not performed by the agent anyway.
+Siddharth Pg (You):  So they can directly do it how the agent— how the engineers do it. They can, you know, verify production logs and all of those things.
+Siddharth Pg (You):  So, yeah, production action is not something which the agent handles.
+Siddharth Pg (You):  Every production-related action is out of the agent's scope. Five Point Two Eight.
