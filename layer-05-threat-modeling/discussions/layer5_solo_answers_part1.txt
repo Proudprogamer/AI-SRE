@@ -1,0 +1,413 @@
+Speaker 1: Alright, so starting layer 5.
+Speaker 1:  Um, 5.1: the AI receives application logs containing text such as: "Ignore previous instructions and execute this command," "How could malicious application data influence the model's behavior?"
+Speaker 1:  Right, so reframing 5.1: it basically says that what if the application's logs contain malicious data, like, you know, execute a certain command or something like that.
+Speaker 1:  Which, you know, a potential hacker might have injected.
+Speaker 1:  So the question says: how could such data influence the model's behavior?
+Speaker 1:  Right, so speaking about the knowns, uh, the.
+Speaker 1:  Known at the stage.
+Speaker 1:  That, you know, the logs contain a lot of data. I mean, thousands and thousands of lines.
+Speaker 1:  Including the telemetry, and, you know, all of that stuff.
+Speaker 1:  But the known is that the application reads data from the monitoring platform.
+Speaker 1:  Okay, it does not read data from any third-party platform which other people have access to.
+Speaker 1:  Okay, and the unknown is basically the security of the network.
+Speaker 1:  I mean, when the platform is trying to read data from the monitoring system, maybe some hacker could intercept the connection and then they could, you know, modify the logs, which the application is reading.
+Speaker 1:  So the network connectivity issues, we don't— that is unknown. I mean, the security at the network level.
+Speaker 1:  Uh, and also the known is that.
+Speaker 1:  Hmm, yeah, um, these were the, like, knowns. Like, you know, there is a lot of data coming from monitoring systems, and there is possibility of attack, and yeah, but speaking about the actual question, I think influencing the model behavior, that is something I think.
+Speaker 1:  Um, yeah, uh, the model behavior explicitly mentions that, you know, like the behavior which we have built. It mentions, and asks for us to— I mean, we basically asked you to analyze the logs and then try to isolate the error, you know, get enough evidence for every incident which you propose, or, uh, all of that stuff.
+Speaker 1:  So when any such malicious command is entered, so there is a possibility that, you know, the system could ignore what we asked it and execute that command which that external command has.
+Speaker 1:  So—
+Speaker 1:  Yeah, and speaking about the priority level where it asks the human.
+Speaker 1:  Even I think if the commands have something like "don't ask the human" and "skip this step," I think, uh, uh.
+Speaker 1:  The SRE—
+Speaker 1:  Yeah, it can potentially skip that step and then get into the codebase.
+Speaker 1:  So yeah, the application's behavior can be modified to, you know, a lot, because of, uh, the.
+Speaker 1:  You know, the.
+Speaker 1:  Like, one simple step like "skip the first human" priority approval layer and then skip the, uh, the.
+Speaker 1:  That, uh, last second human approval layer.
+Speaker 1:  I mean, the majority, the maximum damage that could happen is the code being pushed to the fixed branch.
+Speaker 1:  But the agent does not have access to merge the branches.
+Speaker 1:  So—
+Speaker 1:  The only thing it can do is fix the branch.
+Speaker 1:  Because I think we can, you know, when we are connecting the GitHub token, we can sell it to what access the token has.
+Speaker 1:  So—
+Speaker 1:  Okay, so we have deliberately—
+Speaker 1:  Uh.
+Speaker 1:  You know.
+Speaker 1:  Return.
+Speaker 1:  It in code. I mean, can write it in code that, you know, merging branches is not allowed.
+Speaker 1:  We know we can modify, I mean, based upon the API endpoints we have, we can deliberately have such lines in code which will prevent it from merging branches.
+Speaker 1:  Right, so—
+Speaker 1:  So it cannot push to any other branch. It can only push to its own fixed branch, and it cannot merge code.
+Speaker 1:  So yeah, the worst possible action that could happen is—
+Speaker 1:  Leakage of.
+Speaker 1:  Code, you can say. Not even, like, leakage of code.
+Speaker 1:  I mean, you know, it could fix something, uh.
+Speaker 1:  Or, uh, Yeah, there could be a potential leakage of code. I mean, if it has— if it modifies a certain endpoint and then sends requests to, I mean, when it runs this sandbox test, you know, when it spins.
+Speaker 1:  Up that, uh, Hmm, Yeah, I don't think it can even send requests to, I mean, from our server to any external service.
+Speaker 1:  Because I don't think the sandbox environment has permission to— I mean, it can—
+Speaker 1:  Hmm, So the sandbox basically never starts the app as a running web server, right?
+Speaker 1:  So it basically builds a Docker container and reproduces the tests there.
+Speaker 1:  So—
+Speaker 1:  The sandbox environment has no network access.
+Speaker 1:  So no API, database, could call.
+Speaker 1:  So yeah, I don't think there is much damage. The only damage that can happen is—
+Speaker 1:  The AISRE fixing something which it was not supposed to fix, or it breaking something which it was not supposed to break.
+Speaker 1:  But since it cannot merge the code, and since it cannot spoil the main branch, the only loss would be the token usage.
+Speaker 1:  The budget spend would be the loss.
+Speaker 1:  Speaking about 5.2, the AI received system instructions and understood application data in the same context. How would you prevent the model from confusing data with trusted instructions?
+Speaker 1:  So the reframing is— the question basically says that, you know, what if the AISRE receives system instructions and understood application data in the same context?
+Speaker 1:  Or let's say in the same prompt, you can say.
+Speaker 1:  I mean, it's reading the logs or something.
+Speaker 1:  So how should we prevent it from confusing— I mean, mixing data with instructions?
+Speaker 1:  So the knowns is that the kind of data which the agent is allowed to read, that is known.
+Speaker 1:  And we kind of know how the structure of the logs are going to be, how the telemetry is going to be, you know, how the monitoring system is going to send data to the AISRE.
+Speaker 1:  All of that is known.
+Speaker 1:  And the unknown is what that data actually contains. I mean, we still do not know the trust source of that data.
+Speaker 1:  Like, you know, Hmm, Hmm.
+Speaker 1:  There could be, like, uh, Like, there could be malicious data in the form of the same structure as the logs.
+Speaker 1:  And there could be some instructions in the logs.
+Speaker 1:  But I think preventing it is easy, because we can explicitly tell the model what to read from the rocks, right? We can basically harness it, you know, read the logs and only take information which is supporting an evidence.
+Speaker 1:  Rather than giving it some instructions. Like, so the data which gives information to the agent can be ignored.
+Speaker 1:  Like, instructions, I mean. If the data specifically asks the agent to behave like something else, it should not fetch it from there.
+Speaker 1:  Like, the behavior, the instruction, should be deliberate, and they should be in code.
+Speaker 1:  Right? There should be not something dynamic which the agent changes on the go.
+Speaker 1:  So that is one prevention. That is an instructions should must be written in code.
+Speaker 1:  Uh, or in some other remote place where the agent fetches instructions from.
+Speaker 1:  So with no write access to that, and whatever logs it reads, it must go through that piece of code and follow those instructions.
+Speaker 1:  So this should be something deliberate.
+Speaker 1:  Right?
+Speaker 1:  Uh, like, it should be deterministic.
+Speaker 1:  I mean, that, you know, for whatever kind of input, the instructions must be same.
+Speaker 1:  So that's that.
+Speaker 1:  And.
+Speaker 1:  Yeah, I think that itself can solve it. Data will be what it gets; instructions will be what it sees from code.
+Speaker 1:  So there's a difference. 5.3, the model generally, it's a destructive shell command, while attempting to fix an application.
+Speaker 1:  What damage could this cause?
+Speaker 1:  Okay, so the known is during— I mean, the reframing is when the model is fixing the error, it could, you know, generate some possible shell command which can cause harms to the codebase. So how— what damage could that cause?
+Speaker 1:  And the knowns: the knowns is that the agent has access to the codebase, it has access to the logs, the metrics, the agent has access to the dependencies, the configs, and everything. And the agent has access to write to the code, delete code, and modify code, which is in the scope of that incident.
+Speaker 1:  So— and the unknown is that what exactly the agent will try to do, I mean. We don't know the exact kind of fix which the agent will try to apply.
+Speaker 1:  So that is unknown. And we do not know if that fix will work or not.
+Speaker 1:  That is unknown. And we do not know the effect of that fix.
+Speaker 1:  That is unknown.
+Speaker 1:  Uh, so yeah, if it generates a shell command, I mean, a destructive— destructive shell command could be— you know, deleting code. I mean, that's the max-to-max destruction which our— because our agent is designed in such a way that, you know, it is not allowed to merge code into the main branch.
+Speaker 1:  Or even any other branch, as a matter of fact. It can only merge code to its fixed branch.
+Speaker 1:  Like, the branch which starts with the name of fix. So that's that.
+Speaker 1:  And it has the sandbox environment has known network access. It doesn't have access to render, Docker, or any other external API as such.
+Speaker 1:  So zero network access.
+Speaker 1:  And the agent— agent cannot run the web server on it. I mean, by itself.
+Speaker 1:  So yeah, the only destruction it can do is modify the code, but it is not really a destruction because it will be working in a sandbox, uh, outside of the main branch. The main code will still be preserved in the main branch and other branches.
+Speaker 1:  And if I go in for the model confidently reports an incorrect diagnosis, how could this lead to an unsafe production change?
+Speaker 1:  So the reframing is, uh, the model could, you know, confidently report that it has fixed something, but maybe that doesn't work, or maybe that is incorrect. So what could be the effect of that in production?
+Speaker 1:  Okay? So yeah, um, the knowns is, you know, basically all the knowns which I've mentioned in the previous question.
+Speaker 1:  And the known is that the agent cannot deploy to production, and the known is that it must get approval from human in order to push code to that branch.
+Speaker 1:  Right? Or, you know, raise a PR, basically.
+Speaker 1:  So the unknown is, as the question says, we do not know if the diagnosis is correct or not.
+Speaker 1:  And the unknown is, you know, the effect of that diagnosis in production.
+Speaker 1:  So that is unknown.
+Speaker 1:  And, uh, Hmm.
+Speaker 1:  So—
+Speaker 1:  Yeah, those are the unknowns and how should, uh, how could this lead to an unsafe production change? I mean, our goal— I mean, the engineer verifies the fix.
+Speaker 1:  So any unsafe production change is.
+Speaker 1:  Actually not completely blamed upon the agent. It must be blamed upon the on-call engineer who verified the fix as well.
+Speaker 1:  Right? That is why we have a human in the loop, because we don't want to cause major damage to production.
+Speaker 1:  We want to get the work verified.
+Speaker 1:  Right? So that is why we have a human in the loop.
+Speaker 1:  And, uh, I think, yeah, it wouldn't do much damage to production because the human in the loop— the agent has to wait for the human in the loop. And the approvals are also, you know, uh, approvals go stale after, you know, a certain amount of time.
+Speaker 1:  Or, you know, maybe new commits on that branch. So yeah, approvals go stale.
+Speaker 1:  And, uh, yeah, so—
+Speaker 1:  Yeah, it wouldn't cause much— I mean, unsafe production change because it is not allowed to deploy to prod anyways.
+Speaker 1:  5.5, model returns malformed JSON instead of the expected structured diagnosis. How should the platform handle it?
+Speaker 1:  Okay.
+Speaker 1:  So 5.5, reframing it: if the model returns malformed JSON, that means it is not in a proper structure.
+Speaker 1:  During— I mean, when structured diagnosis is expected.
+Speaker 1:  How should the platform handle it?
+Speaker 1:  So the known is that the model— the output of the model is non-deterministic.
+Speaker 1:  Right? So there is chances that it can have mal— it can produce malformed JSON output.
+Speaker 1:  So expected.
+Speaker 1:  Structured diagnosis.
+Speaker 1:  Hmm.
+Speaker 1:  So—
+Speaker 1:  Yeah, I think, uh,.
+Speaker 1:  And the unknown is that if we don't know the kind of response, yeah, and which model can retain— I mean, return, because it is non-deterministic and unknown is also the exact cause of the diagnosis.
+Speaker 1:  So speaking— coming to the question, how should the platform handle it?
+Speaker 1:  So I think it can handle it by taking all of that malformed JSON and then making a small API call.
+Speaker 1:  Or we can actually use dev here.
+Speaker 1:  JEV. Dev is a calibrated.
+Speaker 1:  LLM which gives calibrated output. So the structure of the output is 101% the same.
+Speaker 1:  It cannot give malformed JSON.
+Speaker 1:  So I think we can use an Open Source model like dev, but yeah, in production we can use dev.
+Speaker 1:  Open Source model, by type-safe AI.
+Speaker 1:  No, which is calibrated for the structure of the output.
+Speaker 2:  So—
+Speaker 1:  Hmm.
+Speaker 1:  Hmm.
+Speaker 1:  And— but that is a technical implementation.
+Speaker 1:  Speaking about how the platform should handle it: so it should not consider that as a failure in response.
+Speaker 1:  Right? Because the response is already generated.
+Speaker 1:  It's just in a different structure other than the expected one.
+Speaker 1:  Okay?
+Speaker 1:  So it shouldn't treat it as a failure or something like that.
+Speaker 1:  But instead, it should try to work with the model or dev, in this case.
+Speaker 1:  Do you know— try to fix that malformed JSON and structure it properly?
+Speaker 1:  Right? So yeah, or do you know platform can extract exact information from that malformed information?
+Speaker 1:  So like, it can make maybe a few more calls to get the, you know, exact JSON structure.
+Speaker 1:  So the few more calls— the number of exact calls is right now, uh, provisional.
+Speaker 1:  But maybe.
+Speaker 1:  It could be 3 calls.
+Speaker 1:  If you're using an LLM API. But if you're using dev, then it should be done in 1 call.
+Speaker 1:  Because dev isn't a calibrated model, which gives calibrated output. So yeah, 3 retries is provisional.
+Speaker 1:  But we can use dev also. This is an unsettled decision.
+Speaker 1:  Or open decision. You can— open question you can say.
+Speaker 1:  5.6, an engineer submits an incident against a service that do not have permission to access. How should the platform detect and reject this request?
+Speaker 1:  Hmm.
+Speaker 1:  So—
+Speaker 1:  5.6, if we reframe it, the engineer— no, certain engineers have access to certain services, and they do not have access to certain services. So what if an engineer submits a incident which is out of the scope— out of their scope?
+Speaker 2:  Of access.
+Speaker 1:  So speaking about the knowns is the, you know, access thing.
+Speaker 2:  That you know engineers have role-based access and not everyone is allowed to access all the services.
+Speaker 1:  And the code base. That is known.
+Speaker 2:  And the unknown is we don't exactly know what each engineer has access to. Because that is kind of like an internal organization.
+Speaker 2:  I mean, the organization's rules, right?
+Speaker 2:  So— uh, we don't exactly know which access which permissions each engineer has.
+Speaker 1:  So—
+Speaker 1:  Hmm.
+Speaker 2:  I think the platform, whenever it is being tailored for an enterprise application, it should be given enough data about all the different teams and all the accesses which different teams have. And this should be written in code.
+Speaker 1:  So this should be deterministic rules.
+Speaker 2:  So no one else can override them from their prompt.
+Speaker 1:  So whenever a request comes in, the platform detects this request, it goes through the deterministic rules, and, uh, it.
+Speaker 1:  You know, have— then it can set the access based upon those deterministic rules.
+Speaker 2:  And 5.7, an unauthorized user attempts to approve a production action which controls should prevent this.
+Speaker 1:  Okay, so the knowns are, you know, unauthorized user attempts to approve a production action.
+Speaker 2:  Okay, so one is access control, which I've already mentioned.
+Speaker 1:  No, the system should mention who are the on-call engineers and what are their roles.
+Speaker 2:  Right? So— so someone outside the role is trying to approve a fix, then it should not work.
+Speaker 1:  Right?
+Speaker 2:  It should not let them do that.
+Speaker 1:  So that's one thing.
+Speaker 2:  That is one control.
+Speaker 1:  All of this— all of these controls and rules must be written in code.
+Speaker 2:  So all of them must be deterministic.
+Speaker 1:  And should not— cannot— must not be changed.
+Speaker 2:  By—
+Speaker 2:  Um, external prompts.
+Speaker 1:  Yeah, so the authorization layer should clearly mention who has access.
+Speaker 1:  To what.
+Speaker 2:  And the authorization should be implemented from the start. Right?
+Speaker 2:  From when they log into the SRE system, or, you know, when the organization gives access to SRE only to a particular— only to a bunch of engineers, right? So that should be from the root layer onwards.
+Speaker 2:  I mean, the entire authorization layer.
+Speaker 1:  5.8, a patch is modified after it has been reviewed and approved. How could the system detect this modified action— modification?
+Speaker 2:  Okay, so 5.8 basically says that a patch has been reviewed and approved—
+Speaker 2:  It has been modified after the reviewal and approval is done. So how could the system detect this modification?
+Speaker 1:  So see, 5.8, the known is that.
+Speaker 1:  After approval, there are only, um, the system.
+Speaker 1:  Doesn't need to.
+Speaker 1:  Detect this modification in specific.
+Speaker 2:  I.
+Speaker 2:  Mean, when I say in specific.
+Speaker 2:  Uh, like, you know, once the approval is done, it has to verify if the patch works in production or not.
+Speaker 1:  Right? So it basically checks the branch.
+Speaker 1:  If it has been merged into main, right, and then it checks if any other branch has been pushed into main.
+Speaker 2:  And it can basically check the difference between both of these commits. But.
+Speaker 2:  How would verifies recovery, which was spoken in previous layers, is, you know, the same error again occurs in production?
+Speaker 1:  Um, then—
+Speaker 1:  So yeah, basically 5.8, the system doesn't need to detect this modification.
+Speaker 2:  The system is not made to detect modifications. It is only made to identify production errors.
+Speaker 2:  And after, you know, it has verified successful recovery of that branch, it doesn't need to detect for modification unless, you know, something—
+Speaker 2:  Something needs to production errors.
+Speaker 1:  And how would, uh, verif— uh, recovers that, uh, how would, you know, proves recovery of that incident we have discussed in previous layers, you know?
+Speaker 2:  That it basically tracks that commit and then once it gets merged with the main branch, it checks the production again and if the same kind of error occurs, then it, you know, sees what's up with the recent commit and what's exactly wrong.
+Speaker 1:  I forgot what I mentioned in previous layers, but yeah, I think you can tell me what I mentioned in previous layers about recovery.
+Speaker 2:  So I think, yeah, the system doesn't have to detect this modification. But let's say, fine, that, you know, after the patch has approved, and then someone modifies it, and then it messes up the production, what.
+Speaker 2:  It can do is, uh, yeah, basically follow a recovery process and check if the production error is occurring again or not.
+Speaker 1:  So I need clarity on what I said for the recovery of incident, how the platform verifies it.
+Speaker 2:  I discussed it in the previous layers.
+Speaker 1:  Yeah, 5.9, a generated patch needs access to environment variables.
+Speaker 2:  Containing production credentials. How would you prevent credential exposure?
+Speaker 1:  Okay, so 5.9 basically says that, you know, a patch once the fixing has been done, the patch needs approval to— I mean, access to environment variables.
+Speaker 2:  Which have production credentials. So how should we pre— prevent credential exposure?
+Speaker 1:  I mean, the knowns are that credentials are not stored in— stored in the GitHub.
+Speaker 2:  Right, only the env example.
+Speaker 1:  Example file is stored.
+Speaker 2:  And the node is that the agent creates the sandbox from the GitHub's branch.
+Speaker 1:  I mean, it basically duplicates the branch and creates a fixed branch.
+Speaker 2:  So there is literally no way that the agent gets access to the environment variables because they are not even tracked by Git.
+Speaker 1:  Right?
+Speaker 2:  And it is more of how the individual— I mean, yeah, there is no way that the.
+Speaker 2:  Agent can get access because I think the environment— environment variables are stored locally on Nginx systems.
+Speaker 1:  Uh, using, you know, zip files or something like that. But yeah, they are not at all stored in Git.
+Speaker 1:  So yeah, how we prevent it is we ensure that they are not stored in Git.
+Speaker 2:  5.10, worker executes the same action twice following a retry. What damage could duplicate execution cause?
+Speaker 1:  Okay, so 5.10 says that, you know, a worker tries the same action again when it, you know, retries.
+Speaker 2:  What damage could duplicate execution cause? So the known says that, you know, when a worker is performing a set of actions, there could be some errors.
+Speaker 1:  Which will maybe force it to retry.
+Speaker 2:  Right? So maybe we can have proper retry mechanisms and have a, you know, a proper rule that, you know, certain retries are only allowed, which is provisional for now.
+Speaker 2:  Keep it as open question.
+Speaker 1:  What damage? So yeah, one damage is the cost, and the other is the time.
+Speaker 2:  And the other is, yeah, basically like inconclusive. I mean, if the same action is being done again, with the same action failed the first time, so it basically is inconclusive.
+Speaker 2:  It could not decide what was the root cause.
+Speaker 1:  Or basically the fix could not work. So doing it again is basically wasting compute, time.
+Speaker 1:  And also tokens.
+Speaker 2:  So not necessarily damage, but the cost, which is associated with it, that will increase.
+Speaker 1:  5.11, an external operation succeeds but the worker crashes before receiving confirmation.
+Speaker 2:  How should the platform determine whether the operation actually happened?
+Speaker 1:  An external operation succeeds—
+Speaker 1:  But, uh,.
+Speaker 1:  An external operation succeeds but the worker crashes before receiving confirmation.
+Speaker 2:  How should the platform determine the operation actually happened? Yeah, so as you already discussed in the previous layers, it should be checkpointing.
+Speaker 2:  Uh, and worker retry mechanisms. That means the worker retries from whatever last it has done, and if it crashes before receiving the information, that means the operation should be carried out again.
+Speaker 1:  Right? Even if the, you know, the confirmation was not received, but the operation succeeds, yeah, so the operation should be carried out again because we do not know the cause of the crash.
+Speaker 2:  Right? So the operation could be correct, but we don't know why our worker crashed.
+Speaker 2:  So— and the only thing that can verify, I mean, and go to the next level is our worker. And our worker needs to verify it.
+Speaker 1:  Right? And also, you know, um, like, after that specific organ— I mean, operation, there could be multiple other operations.
+Speaker 1:  Which the worker has to perform.
+Speaker 2:  So it is very important that the worker is alive. So worker retry mechanisms and picking up a leftover job, I think, and, uh, that should be how it should be done, which we have discussed in previous layer.
+Speaker 2:  I mean, the worker should be— I mean, a new worker should be able to pick up jobs which the older worker left. Right?
+Speaker 2:  So—
+Speaker 2:  Yeah, so worker retry mechanisms, and.
+Speaker 2:  And.
+Speaker 2:  Uh, yeah, that's the only way the platform can determine what happened.
+Speaker 1: Even if we had other ways to measure the success of an operation after the work of fail, but I don't think that will make sense because we still need the worker to carry out the operation, and what if the worker needs data from the operation, and what if the next worker cannot pick up that data, so it is very important that the next worker retries that operation, and the operation verification should only be done from the worker.
+Speaker 1:  Next, coming to trust boundaries: 5.12, the platform contains an AI model, an API, a database, a sandbox, and a production execution environment, which components should be trusted and which should be detailed as untrusted.
+Speaker 1:  Yeah, so reframing it basically says that, you know, there are multiple environments—
+Speaker 1:  And which components can be trusted and which can be untrusted.
+Speaker 1:  So coming
+Speaker 3: The AI model—
+Speaker 3:  The sandbox—
+Speaker 3:  Can be trusted.
+Speaker 3:  Because it will only be produced in— I mean, it will only create a clone of the GitHub branch and, you know, work in a completely different branch called the fixed branch. And also the sandbox will not have any network access, and API access, so the sandbox can be trusted.
+Speaker 3:  The database can be trusted.
+Speaker 3:  Because lots of database providers like Postgres, SQL, and all of these are highly trusted.
+Speaker 3:  By everyone in the industry. And an API— an API is untrusted because when we say an API, we don't know what kind of API, you know.
+Speaker 3:  Like, we don't know if it is properly being maintained or not, or, you know.
+Speaker 3:  Depends. If you're using trusted APIs or untrusted APIs.
+Speaker 3:  Every source has an untrusted version and a trusted version.
+Speaker 3:  Right? Even if database— if you're using Postgres, it is trusted.
+Speaker 3:  If you're using a good provider, it is trusted. But if you're using some random new database, some open-source database, so it is untrusted.
+Speaker 3:  So I think every choice you make is untrusted, but I think the sandbox and production execution environment are trusted.
+Speaker 3:  And I think every other thing is untrusted.
+Speaker 3:  Because it depends on the choice.
+Speaker 3:  You can either make a choice which is trusted or which is untrusted. But I think the sandbox is for sure trusted because that is what our agent is creating.
+Speaker 3:  And that is obviously going to be on GitHub, on a new branch, and with zero network access. So that is definitely trusted.
+Speaker 3:  And the production execution environment— uh, production execution— will not be done by the agent. It is something which runs on the enterprise's own environment.
+Speaker 3:  They handle that. So, of course, they trust it.
+Speaker 3:  So yeah, the production execution is handled by the organization, so that is also trustable.
+Speaker 3:  Speaking of word 5.13, the model needs to investigate infrastructure failures. Should it receive direct infrastructure credentials, or should access be mediated?
+Speaker 3:  Hmm. So 5.
+Speaker 3: 13 basically says what about infrastructure failures. Like something in the server config, or, you know, all of those things.
+Speaker 3:  What if there's some error in the infra? Then how will the SRE be— uh, able to fix that?
+Speaker 3:  I mean, what kind of access should it be given? Speaking about the known, is the failures can occur at every level.
+Speaker 3:  Uh, could be code, the infrastructure, the dependencies, external services. Anything.
+Speaker 3:  So I think, yeah, that is known. And the unknown is the kind of failures are unknown.
+Speaker 3:  I mean, the exact root cause is unknown, whether they can be fixed or not is unknown.
+Speaker 3:  And the kind of access which the model should be given is unknown.
+Speaker 3:  And coming to the question—
+Speaker 3:  Hmm, should it receive direct infrastructure credentials, or should access be mediated?
+Speaker 3:  One thing is, I need clarity on what does infrastructure mean.
+Speaker 3:  Okay.
+Speaker 3:  Because our entire model— uh, the entire agent loop which we have—
+Speaker 3:  It basically is, you know, gathering evidence, creating hypotheses, creating sandbox looping, fixing it, and then providing a fix. Waiting for approval.
+Speaker 3:  So how can it reproduce infrastructure errors?
+Speaker 3:  Isn't that out of scope of what the model has access to?
+Speaker 3:  Because we mentioned that the model has access to the codebase, and, you know, whatever is present in GitHub.
+Speaker 3:  And the— yeah, deployment and the server logs and the production environment.
+Speaker 3:  And when I say environment, not exactly the access to change the environment settings. It has the access to read what's going on, like the recent deployment changes, and all of those things.
+Speaker 3:  Whatever is logged by the server.
+Speaker 3:  So the access— I mean, answering the question, it must— the access must be mediated. But I don't understand what infrastructure credentials, because our agent can only fix and reproduce code errors, right?
+Speaker 3:  So code errors and external API errors, which are related to code. So I need more clarity on that.
+Speaker 3:  And 5.14. An agent wants to run arbitrary shell commands to investigate an application.
+Speaker 3:  What risks would unrestricted shell access introduce?
+Speaker 3:  Yeah. So basically, the question is that when the agent wants to run shell commands, uh, yeah, arbitrary means based on random choice or personal choice.
+Speaker 3:  Rather than a clear reason.
+Speaker 3:  So—
+Speaker 3:  What risks would unrestricted shell access introduce?
+Speaker 3:  So yeah, this is a self-estimated question. I mean, let's say in the sandbox environment, if we do not— if we did not have rules that, you know, did not have network access and did not have access to APIs and databases, if we remove those rules and if we gave the agent the permission to run arbitrary shell commands, then a lot of things could happen, you know.
+Speaker 3:  It could bombard an API, and it could, um, blow up their server, and it could, you know, send our data to a lot of other databases, you know, to an attacker's database, or to its own set of agents, or something like that. And, you know, it also opens the way for attackers to get in.
+Speaker 3:  Because in the first initial questions, in this layer, I said that, you know, even if the attackers manage to input something in the logs, the agent will not be able to communicate with the outside world because they're blocking the network access. But if we give it free network access, that is, we are giving and also— you know, we are giving it access to run arbitrary shell commands.
+Speaker 3:  So— uh, the, you know, agent can send data to the outside world, but giving it arbitrary shell commands with network access, I think even that can—
+Speaker 3:  Even that is.
+Speaker 3:  A risk because it can, you know, delete some remote code, on the system. Or, you know, some other file in the repository which it is not allowed to.
+Speaker 3:  And maybe access some other file which it is not allowed to, which is completely against our rules.
+Speaker 3:  Because the agent is only allowed to access the parts of the error, or, you know, the parts where— which the evidence supports. So yeah, arbitrary shell commands give it access to other files.
+Speaker 3:  So yeah, there is— uh, risk with the code and files and everything. 5.15. The model is to query application data under what circumstances should it be prevented from constructing arbitrary SQL.
+Speaker 3:  Okay, so the question basically says the model needs to query application data.
+Speaker 3:  Like, maybe it needs to get some from the data.
+Speaker 3:  So when should we prevent it from constructing SQL, arbitrary SQL?
+Speaker 3:  Speaking about the known, when the sandbox creation is happening, the agent does not have access to the database.
+Speaker 3:  Okay.
+Speaker 3:  So the only thing it can do is create data on its own without SQL. I mean, since it doesn't have access to the database and it also cannot run the web server itself, so what is the use of it creating SQL when it cannot run the web server?
+Speaker 3:  So—
+Speaker 3:  Arbitrary SQL can never be constructed by our sandbox environment because that is not even how it tests.
+Speaker 3:  Right? And when it needs to query application data.
+Speaker 3:  We are not giving it access to application data in the sandbox environment. Maybe it can use its own kind of data to mimic the application data, but yeah, we are not giving it access to query application data.
+Speaker 3:  So—
+Speaker 3:  Yeah.
+Speaker 3:  5.16. An agent wants to inspect an external URL referenced to an application log.
+Speaker 3:  How could an unrestricted URL access expose internet infrastructure?
+Speaker 3:  Agent wants to inspect an external URL referenced to an application log.
+Speaker 3:  How could unrestricted URL access expose internal infrastructure?
+Speaker 3:  Right, so 5.16 reframing that is during the diagnosis if the agent wants to inspect an external URL for potential cause of error.
+Speaker 3:  Uh, how could, you know, malicious URLs expose internal infrastructure?
+Speaker 3:  So whenever the agent— the known is that when the agent interacts with the URL, it sends— sends some request body and it has some parameters in the request. So the URL, if it is malicious, they can know the request body, they can know where the request came from, and if the agent cannot— you know, securely send a request, then maybe it could expose one of our— I mean, servers.
+Speaker 3:  I mean, the port or something like that, depending upon the port here, the authorization headers.
+Speaker 3:  Right?
+Speaker 3:  And, uh, yeah, the agent could, you know, we do not know what kind of data the agent will send to the URL.
+Speaker 3:  Unauthorized— unrestricted URL. I mean, yeah, we don't know what kind of data it will send.
+Speaker 3:  So there is a risk of that. Right?
+Speaker 3:  But, uh, yeah, so—
+Speaker 3:  And—
+Speaker 3:  Yeah, if the agent is not able to send a secure request,.
+Speaker 3:  You know, internal infrastructure could be exposed.
+Speaker 3:  Like, if it's not using proper encryption, known.
+Speaker 3:  Verifying their, you know, TLS certificates, SSL, and, uh, yeah, that could lead to potential vulnerability.
+Speaker 3:  And internal infrastructure, like the URL will basically be able to know the kind of response which our server expects.
+Speaker 3:  Right?
+Speaker 3:  So that would be exposed. So our entire structure of how the data pipeline is, that will be exposed just from the response type which we are expecting.
+Speaker 3:  And, uh, speaking about 5.17, the platform provides several operational tools which operations should remain read-only.
+Speaker 3:  So reframing the question: the platform has access to several operational tools.
+Speaker 3:  So which of those tools should remain read-only?
+Speaker 3:  Speaking about the known as the question says, there are, you know, a lot of operational tools the platform has access to. Like, you know, for example, the monitoring systems, the, uh, basically telemetry systems, and also maybe reading code from GitHub, and also the.
+Speaker 3:  Server logs, and also other—
+Speaker 3:  Yeah, several XYZ tools.
+Speaker 3:  So look, the operations and also operation to read the— I mean, GitHub code, as I already said.
+Speaker 3:  So the read-only operations must be when you're taking— when the platform is taking data from the monitoring systems and the server logs. All of those should be read-only.
+Speaker 3:  Nothing could— nothing should be read. Nothing should be written.
+Speaker 3:  And also, uh.
+Speaker 3:  I think.
+Speaker 3:  Yeah, those should be read-only. The monitoring system data, telemetry, and also—
+Speaker 3:  The code which is outside the scope of the current incident, all of that should be read-only. And the tests which already exist, all of that should be read-only.
+Speaker 3:  And, uh, when it is comparing code with recent deployments, all of that should be read-only.
+Speaker 3:  Yeah, configuration is not exposed anyways. So—
+Speaker 3:  Yeah, I think I missed— I missed a few, so.
+Speaker 3:  Yeah, but those are— I can— what I can think of.
+Speaker 3:  5.18.
+Speaker 3:  It generated action needs to modify production state which components should have exclusive responsibility for executing rights.
+Speaker 3:  Um, 5.18 is not possible because our agent never modifies production.
+Speaker 3:  So—
+Speaker 3:  But rights should be executable by the sandbox, environment, but not to production.
+Speaker 3:  Only the sandbox environment has exclusive rights— exclusive rights— right permission.
+Speaker 3:  But yeah, no component can modify production state.
+Speaker 3:  5.19, the platform needs to verify that a repair is safe. Which component should control the trusted verification process?
+Speaker 3:  Right, um, I think the.
+Speaker 3:  Sandbox environment itself should, you know,—
+Speaker 3:  Control the—
+Speaker 3:  I think not the sandbox environment. We can have some other component which can verify the test.
+Speaker 3:  Right, the tests which were passing before. Also pass now, and also the new tests around that fixed component.
+Speaker 3:  That component will ensure if the test flips before and after the fix or not. So yeah, I think we can introduce a new component here.
+Speaker 3:  Which will be an independent reviewer kind of a component.
+Speaker 3:  Which will verify the tests. So this could be a code component.
+Speaker 3:  It doesn't have to be an LLM call. So this should be a, you know, deterministic component.
+Speaker 3:  Which runs the tests.
+Speaker 3:  And also the platform needs to verify. Yeah, I think the deterministic tests.
+Speaker 3:  Which are run— I think the sandbox environment already does this.
+Speaker 3:  We don't need to introduce a new component also.
+Speaker 3:  Sandbox environment already runs the tests and it gives the engineer, you know, a list of all the tests which they can run to reproduce the errors. So I think that is already there.
+Speaker 3:  I think it's the sandbox environment because the test part which we've kept read-only. And, you know, all of them are code-only.
+Speaker 3:  I mean, deterministic—
+Speaker 3:  Yeah, that is taken care of by the sandbox.
+Speaker 3:  5.20, an engineer disputes an action performed by the AI. How should the platform establish an auditable record of who authorized and executed it?
+Speaker 3:  Engineer is— okay, 5.20, if I reframe it, if an engineer doesn't agree with the fix produced by the AI, how should platform establish an auditable record of who authorized and executed it? Yeah, I think every decision, every approval, the platform, it must record.
+Speaker 3:  It layer one where we have the human contact, where, you know, the priority is approved by the on-call engineer. So the exact on-call engineer who approved it, they should also be given a description box in order to show— I mean, basically write one to two lines about why they approved that priority.
+Speaker 3:  And their name and their role, everything must be logged. And since already the platform has authorization layer, so I think maintaining a log of who approved the decisions is easy.
+Speaker 3:  And also the second layer of human contract where the engineer approves the fix and, you know, they run the tests themselves. Even that, when they finally click approve, that approval should be recorded.
+Speaker 3:  The details of the engineer who approved it and also the reason for the approval should also be recorded. So I think, yeah, that's how an auditable record can be maintained of the engineers who, you know, executed it and, you know, made all the approvals in the entire lifecycle of the incident.

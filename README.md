@@ -12,8 +12,8 @@ This repository follows the **Building an AI SRE** engineering worksheet: 13 lay
 | 2 | Scope and Constraints — What are we allowed to build? | [Artifact 2: Scope and Constraints Document](layer-02-scope-and-constraints/Artifact_2_Scope_and_Constraints_Document.md) | A1 | Draft complete (solo) |
 | 3 | SRE Fundamentals — How does an incident actually happen? | [Artifact 3: Incident and Evidence Catalog](layer-03-sre-fundamentals/Artifact_3_Incident_and_Evidence_Catalog.md) | A1, A2 | Draft complete (solo) |
 | 4 | Functional and Non-Functional Requirements | [Artifact 4: Requirements Specification](layer-04-requirements/Artifact_4_Requirements_Specification.md) | A1, A2, A3 | Draft complete (solo) |
-| 5 | Threat Modeling — What can go wrong? | Artifact 5: Threat Model | A3, A4 | Next |
-| 6 | System Architecture — What components do we need? | Artifact 6: System Architecture Document | A4, A5 | Not started |
+| 5 | Threat Modeling — What can go wrong? | [Artifact 5: Threat Model](layer-05-threat-modeling/Artifact_5_Threat_Model.md) | A3, A4 | Draft complete (solo) |
+| 6 | System Architecture — What components do we need? | Artifact 6: System Architecture Document | A4, A5 | Next |
 | 7 | Data, APIs and Events | Artifact 7: Data and Interface Specification | A4, A6 | Not started |
 | 8 | Distributed Workflows and State Machines | Artifact 8: Workflow Specification | A6, A7 | Not started |
 | 9 | Agent Architecture and Engineering Reasoning | Artifact 9: Agent Design Specification | A3, A7, A8 | Not started |
@@ -49,6 +49,14 @@ Decisions in Layers 1–4 changed or added during the MVP design (2026-12-06):
 | — | Layer 1 assumption owners named (Siddharth PG); "isolated copy" reworded to **Sandbox** | Artifact 1, Layer 1 worksheet |
 | — | New terms: **Engineer dashboard**, **Fix approved**, **Fix rejected**, **Mark recovered** | `GLOSSARY.md` |
 
+## Version 2 (from Layer 5)
+
+From Layer 5 the layers design version 2 of the platform. The MVP (`ai-sre-mvp`) is not a constraint; what it already builds is recorded as known. Decisions in earlier layers changed by Layer 5 (2026-12-09):
+
+| ID | Change | Where |
+| --- | --- | --- |
+| D42 | The **Fix branch** is pushed to the **Organization's** repository only after approval; the platform then opens the pull request | Artifact 2 (2.3), Artifact 4 (FR-13) |
+
 ## Reference scenario
 
 Every artifact must stay consistent with this scenario:
@@ -77,6 +85,10 @@ layer-03-sre-fundamentals/
 layer-04-requirements/
   Artifact_4_Requirements_Specification.md      the Layer 4 artifact
   Layer4_Worksheet_Filled.md                    method record, conversation log, assumption register, decision log
+  discussions/                                  solo answers and review responses
+layer-05-threat-modeling/
+  Artifact_5_Threat_Model.md                    the Layer 5 artifact
+  Layer5_Worksheet_Filled.md                    method record, conversation log, assumption register, decision log
   discussions/                                  solo answers and review responses
 GLOSSARY.md                                     shared language used by every artifact
 ```

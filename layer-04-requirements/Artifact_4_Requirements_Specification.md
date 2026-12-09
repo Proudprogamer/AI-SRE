@@ -185,7 +185,7 @@ The MVP checks that the platform works end to end; it does not quantify. Every q
 - **Description:** The platform:
   1. checks the approval is valid (QR-05) and matches the tested commit
   2. records the approval and who gave it
-  3. opens a pull request from the **Fix branch**
+  3. pushes the **Fix branch** at the approved commit, then opens a pull request from it *(push moved here from before checkpoint 2, 2026-12-09, Layer 5, D42)*
   4. notifies the engineer
   5. throws away the **Sandbox**
   6. starts the recovery watch

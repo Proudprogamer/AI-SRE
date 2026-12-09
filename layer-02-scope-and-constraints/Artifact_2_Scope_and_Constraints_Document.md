@@ -77,6 +77,7 @@ Terms in **bold** are defined in `GLOSSARY.md`.
   - The platform creates a new **Fix branch** in the **Organization's** codebase and writes the **Fix** there.
   - The **Fix** is tested in a **Sandbox** built around that codebase. The codebase is not copied, because copying a large codebase takes too long.
   - The **Fix branch** is not merged, so other engineers do not pick up the unapproved **Fix**.
+  - *(Changed 2026-12-09, Layer 5, D42.)* Before approval the **Fix** is built and committed only in the platform's local worktree. The **Fix branch** is pushed to the **Organization's** codebase only after the **On-call engineer** approves, so nothing unreviewed leaves the platform.
 - **Production:** the development codebase is not production, so building and testing a **Fix** never touches production.
 - **Approval and merge:** the **On-call engineer** approves the **Fix**. Engineers, not the platform, merge the **Fix branch**. Deployment remains a human action.
 
