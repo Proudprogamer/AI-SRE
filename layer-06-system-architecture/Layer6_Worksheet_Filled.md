@@ -12,8 +12,6 @@
 
 **Owner:** Siddharth PG (solo). **Date:** 2026-12-10.
 
-> The dictation tool labelled the speaker "Divyasree Thalapula (You)". Every answer is Siddharth PG's; the saved transcripts carry his name.
-
 Every question is recorded with these fields: Frame, Knowns, Unknowns, Assumptions, Decision. Each decision names where it sits in Artifact 6. Assumptions continue from P28, unknowns from U29 and decisions from D50. Like Layer 5, this layer designs version 2; what the MVP already builds is recorded as known.
 
 **Knowns that apply to every question:** the MVP runs one codebase as an API process and a worker process, with PostgreSQL as both store and job queue; Artifact 5 defines the trust boundaries and who writes what (5.4); Artifact 2 keeps the platform a single application.
