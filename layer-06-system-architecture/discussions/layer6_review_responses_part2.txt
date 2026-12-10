@@ -1,0 +1,15 @@
+Siddharth PG (typed in chat, 2026-12-10):
+- 6.21: Okay, agree with 6.21. Maybe we can have rules like approved changes are however shown in GitHub. Maybe we can store the unapproved changes, something like that, and we can have rules in code.
+- 6.22: Okay, 6.22, I agree. NFR 1 needs a health check outside the platform. I think Prometheus still counts as outside the platform.
+- Part C, 6.23: Okay, fast API. I agree with you.
+- 6.24: I agree. What does "skip logged" mean?
+- 6.25: I already agreed upon these, right, so I don't think I have to discuss this. 6.25, I already said that I agree with Alambic. Let's add Temporal because we have also been discussing these questions, and we know that retries, replaying history after a crash, and signals for human approvals, all of these are required. Even in Temporal, we write the retries and waits ourselves, right? Give me a brief on this.
+- 6.27: Tinker is a fine-tuning models thing. Let's keep with Claude and Tinker then. Also, since MVP has Claude SDK, moving will not have a cost, and we can easily build on top of the MVP. Let's go with Claude SDK and keep Tinker also. 6.28: already answered.
+- 6.29: cool.
+- 6.2: I agree. Let's go with BM 25. 6.3: I agree. 6.3232: I agree. Root to the host is read-only, right, which we have discussed in the previous layer. It's just the copy of the directory, and it's only read-only, which we have discussed in the previous layer. I think that security issue is solved in the previous layer.
+- 6.32, 6.33: I agree with you, and I have also modified my previous answers. Measure triggers as well: I agree.
+- Part D: you agree with that.
+- 6.35: I agree with you. I thought Temporal was something we designed rather than it being a server.
+- The IP endpoints aren't containers. When I said containers, I mean the diagram, not an actual container. I meant a diagram in the architecture diagram or chart.
+- 6.38: I agree with 6.38. That's a better representation.
+- 6.39: I also agree. I thought it was only about showing it in the architecture diagram, so I said color. On the boundary, if it reaches untrusted code or if it runs untrusted code, holds credentials, and makes outside writes. Also, I think when it makes writes to the database, all of those things can be added to. I mean, components which are doing these things need a boundary. Agreed.

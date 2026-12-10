@@ -13,8 +13,8 @@ This repository follows the **Building an AI SRE** engineering worksheet: 13 lay
 | 3 | SRE Fundamentals — How does an incident actually happen? | [Artifact 3: Incident and Evidence Catalog](layer-03-sre-fundamentals/Artifact_3_Incident_and_Evidence_Catalog.md) | A1, A2 | Draft complete (solo) |
 | 4 | Functional and Non-Functional Requirements | [Artifact 4: Requirements Specification](layer-04-requirements/Artifact_4_Requirements_Specification.md) | A1, A2, A3 | Draft complete (solo) |
 | 5 | Threat Modeling — What can go wrong? | [Artifact 5: Threat Model](layer-05-threat-modeling/Artifact_5_Threat_Model.md) | A3, A4 | Draft complete (solo) |
-| 6 | System Architecture — What components do we need? | Artifact 6: System Architecture Document | A4, A5 | Next |
-| 7 | Data, APIs and Events | Artifact 7: Data and Interface Specification | A4, A6 | Not started |
+| 6 | System Architecture — What components do we need? | [Artifact 6: System Architecture Document](layer-06-system-architecture/Artifact_6_System_Architecture_Document.md) | A4, A5 | Draft complete (solo) |
+| 7 | Data, APIs and Events | Artifact 7: Data and Interface Specification | A4, A6 | Next |
 | 8 | Distributed Workflows and State Machines | Artifact 8: Workflow Specification | A6, A7 | Not started |
 | 9 | Agent Architecture and Engineering Reasoning | Artifact 9: Agent Design Specification | A3, A7, A8 | Not started |
 | 10 | Inference Engineering and Knowledge Retrieval | Artifact 10: Inference and Retrieval Specification | A2, A9 | Not started |
@@ -56,6 +56,8 @@ From Layer 5 the layers design version 2 of the platform. The MVP (`ai-sre-mvp`)
 | ID | Change | Where |
 | --- | --- | --- |
 | D42 | The **Fix branch** is pushed to the **Organization's** repository only after approval; the platform then opens the pull request | Artifact 2 (2.3), Artifact 4 (FR-13) |
+| D53 | Temporal replaces the MVP's database queue for durable workflows; Artifact 4, NFR-02's guarantees now come from Temporal plus idempotent activities | Artifact 6 (ADR-06) |
+| ADR-01 | FastAPI replaces the MVP's Flask | Artifact 6 |
 
 ## Reference scenario
 
@@ -89,6 +91,10 @@ layer-04-requirements/
 layer-05-threat-modeling/
   Artifact_5_Threat_Model.md                    the Layer 5 artifact
   Layer5_Worksheet_Filled.md                    method record, conversation log, assumption register, decision log
+  discussions/                                  solo answers and review responses
+layer-06-system-architecture/
+  Artifact_6_System_Architecture_Document.md    the Layer 6 artifact
+  Layer6_Worksheet_Filled.md                    method record, conversation log, assumption register, decision log
   discussions/                                  solo answers and review responses
 GLOSSARY.md                                     shared language used by every artifact
 ```
